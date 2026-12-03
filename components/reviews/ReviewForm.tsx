@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Star } from "lucide-react";
 
 interface ReviewFormProps {
@@ -15,9 +16,11 @@ export default function ReviewForm({ listingId, listingName }: ReviewFormProps) 
   const [body,      setBody]      = useState("");
   const [status,    setStatus]    = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message,   setMessage]   = useState("");
+  const [needsSignIn, setNeedsSignIn] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setNeedsSignIn(false);
     if (rating === 0) { setStatus("error"); setMessage("Select a star rating."); return; }
     setStatus("loading");
     try {
@@ -33,6 +36,7 @@ export default function ReviewForm({ listingId, listingName }: ReviewFormProps) 
         setRating(0); setName(""); setBody("");
       } else {
         setStatus("error");
+        setNeedsSignIn(res.status === 401);
         setMessage(data.error ?? "Something went wrong.");
       }
     } catch {
@@ -128,7 +132,18 @@ export default function ReviewForm({ listingId, listingName }: ReviewFormProps) 
           </div>
 
           {status === "error" && (
-            <p className="font-sans text-sm text-error">{message}</p>
+            <p className="font-sans text-sm text-error">
+              {message}
+              {needsSignIn && (
+                <>
+                  {" "}
+                  <Link href="/login" className="underline font-semibold">Sign in</Link>
+                  {" or "}
+                  <Link href="/signup" className="underline font-semibold">create a free account</Link>
+                  {", then send it again."}
+                </>
+              )}
+            </p>
           )}
 
           <button
