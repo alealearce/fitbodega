@@ -13,6 +13,8 @@ const SAMPLES = [
   'Workshop fee ₹ 2,500 · €40 · £35 · ¥4000 · $50',
   'Łódź · Zürich · São Paulo · Kraków · Ærøskøbing · Şişli · Đà Lạt',
   'Yoga “Nidra” — 8–10 am',
+  // Dec 6 2026 (Yoga Founders Network): a ◆ was dropped the same way.
+  'Breath ◆ Move ◇ Rest • ● ○ ■ □ ▶ ★ ☆ ✓ ✦ ♦ → ← ↑ ↓',
 ];
 
 async function dynamicFontCalls(text: string, family: string, weight: number): Promise<string[]> {
