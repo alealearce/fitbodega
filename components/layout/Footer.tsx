@@ -145,9 +145,15 @@ export default async function Footer() {
 
         {/* Bottom bar — deeper tonal step, no divider line */}
         <div className="mt-20 -mx-6 lg:-mx-8 px-6 lg:px-8 py-6 bg-bg flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-sans text-xs text-on-surface-variant/70">
-            © {new Date().getFullYear()} FitBodega. All rights reserved.
-          </p>
+          <div className="flex flex-col items-center sm:items-start gap-1">
+            <p className="font-sans text-xs text-on-surface-variant/70">
+              © {new Date().getFullYear()} FitBodega. All rights reserved.
+            </p>
+            {/* Credit line, his call 2026-12-07: "Built by Alejandro Arce. Want this for your business?" (replaces the 2026-07-24 no-byline rule for this one line) */}
+            <a href="https://alejandroarce.com/marketing/?utm_source=fitbodega&utm_medium=footer&utm_campaign=built-by" className="font-sans text-xs text-on-surface-variant/70 underline underline-offset-2 hover:text-on-surface transition-colors duration-300">
+              Built by Alejandro Arce. Want this for your business?
+            </a>
+          </div>
           <div className="flex items-center gap-6">
             {FOOTER_LINKS.legal.map(link => (
               <Link
