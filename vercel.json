@@ -15,10 +15,6 @@
     {
       "path": "/api/deal-radar/collect",
       "schedule": "0 13 * * 1"
-    },
-    {
-      "path": "/api/social/weekly",
-      "schedule": "0 16 * * 1,3"
     }
   ]
 }

@@ -46,8 +46,15 @@ const PLATFORM_ENV: Record<Platform, { account: string; requires?: string[] }> =
 const ORDER: Platform[] = ['instagram', 'facebook', 'linkedin', 'twitter', 'threads', 'bluesky', 'pinterest'];
 
 // Paused 2026-10-08 (owner): 30 days of posts drew ~0 impressions on X and
-// Pinterest, and Pinterest rejected pins. Empty this list to turn them back on.
-const PAUSED: Platform[] = ['twitter', 'pinterest'];
+// Pinterest, and Pinterest rejected pins.
+// ALL paused 2026-12-06 (owner): Blotato moved to per-account pricing and the
+// FitBodega Instagram was removed from Blotato (3 posts, 44 views in 30 days;
+// FitBodega is parked). With every platform paused, configuredPlatforms() is
+// empty, so the weekly, spotlight and story posts send nothing, and the weekly
+// cron is off (vercel.json). To turn it back on: reconnect the accounts in
+// Blotato (new ids go in the env), set this back to ['twitter', 'pinterest']
+// and restore the /api/social/weekly cron.
+const PAUSED: Platform[] = [...ORDER];
 
 // Platforms that only accept a SINGLE image via Blotato — excluded from any
 // multi-image carousel post (Threads rejects the extra slides).
