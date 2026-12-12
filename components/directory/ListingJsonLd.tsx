@@ -1,3 +1,4 @@
+import { safeJsonLd } from "@/lib/jsonLd";
 import { SITE, LISTING_TYPES } from "@/lib/config/site";
 import { getListingUrl } from "@/lib/utils/listingUrl";
 import type { Listing, Review } from "@/lib/supabase/types";
@@ -101,11 +102,11 @@ export default function ListingJsonLd({ listing, reviews }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJson) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(entityJson) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJson) }}
       />
     </>
   );

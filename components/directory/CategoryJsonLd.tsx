@@ -1,3 +1,4 @@
+import { safeJsonLd } from "@/lib/jsonLd";
 import { SITE } from "@/lib/config/site";
 import { getListingUrl } from "@/lib/utils/listingUrl";
 import type { Listing } from "@/lib/supabase/types";
@@ -63,7 +64,7 @@ export default function CategoryJsonLd({ name, description, url, listings, total
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(json) }}
     />
   );
 }

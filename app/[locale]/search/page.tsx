@@ -1,3 +1,4 @@
+import { cleanSearchTerm } from "@/lib/search-term";
 import Link from "next/link";
 import { ArrowUpRight, SearchX } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -58,8 +59,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     }
 
     if (query) {
+      const term = cleanSearchTerm(query);
       req = req.or(
-        `name.ilike.%${query}%,description.ilike.%${query}%,tagline.ilike.%${query}%,city.ilike.%${query}%`
+        `name.ilike.%${term}%,description.ilike.%${term}%,tagline.ilike.%${term}%,city.ilike.%${term}%`
       );
     }
 

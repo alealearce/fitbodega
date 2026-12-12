@@ -1,3 +1,4 @@
+import { safeJsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
@@ -92,7 +93,7 @@ export default function Top100HubPage() {
     <main className="bg-bg">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
 
       {/* ── Hero ── */}
