@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "seed": "npx tsx scripts/seed-data.ts"
+    "seed": "npx tsx scripts/seed-data.ts",
+    "prebuild": "node scripts/check-safe-html.mjs",
+    "build": "next build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.78.0",
@@ -18,8 +19,8 @@
     "@tailwindcss/typography": "^0.5.19",
     "clsx": "^2.1.1",
     "lucide-react": "^0.575.0",
-    "next": "^15.5.25",
-    "next-intl": "^4.8.3",
+    "next": "^15.5.29",
+    "next-intl": "^4.9.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "resend": "^6.9.2",
