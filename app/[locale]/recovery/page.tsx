@@ -74,7 +74,7 @@ export default async function RecoveryPage() {
             </div>
             <h1 className="font-serif text-display-xl uppercase text-on-surface">
               Sauna, Cold Plunge
-              <br />&amp; Recovery
+              {' '}<br />&amp; Recovery
             </h1>
             <p className="font-sans text-lg text-on-surface-variant leading-relaxed mt-8 max-w-xl">
               Contrast therapy, red light, float, cryo, and hyperbaric — the

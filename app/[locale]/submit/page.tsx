@@ -150,7 +150,7 @@ export default function SubmitPage() {
         <div className="max-w-lg text-center py-20">
           <FMark className="inline-block h-14 w-12 text-primary mb-8" />
           <h1 className="font-serif text-display-sm uppercase text-on-surface mb-5">
-            Welcome to<br />the network
+            Welcome to{' '}<br />the network
           </h1>
           <p className="font-sans text-base text-on-surface leading-relaxed mb-4">
             We&apos;re excited you&apos;re joining FitBodega. We&apos;ll review your listing

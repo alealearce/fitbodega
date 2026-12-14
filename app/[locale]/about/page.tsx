@@ -34,7 +34,7 @@ export default function AboutPage() {
           </div>
           <h1 className="font-serif text-display-xl uppercase text-on-surface max-w-5xl">
             Connecting training culture
-            <br />
+            {' '}<br />
             with <span className="text-primary">its creators</span>.
           </h1>
           <div className="max-w-2xl mt-10 space-y-6 font-sans text-lg text-on-surface-variant leading-relaxed">
@@ -242,7 +242,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
           <h2 className="font-serif text-display-lg uppercase text-primary-on max-w-3xl">
             Building a brand?
-            <br />
+            {' '}<br />
             Creating fitness content?
           </h2>
           <p className="font-sans text-lg text-primary-on/80 max-w-xl mt-6">
