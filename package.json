@@ -7,7 +7,7 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "npx tsx scripts/seed-data.ts",
-    "prebuild": "node scripts/check-safe-html.mjs",
+    "prebuild": "node scripts/check-safe-html.mjs && node scripts/check-titles.mjs",
     "build": "next build"
   },
   "dependencies": {

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import AuditForm from "@/components/top100/AuditForm";
+import { brandedTitle } from "@/lib/seo/title";
 
 const PAGE_TITLE = "Measure Up — Free Creator Audit Against the FitBodega 100";
 const PAGE_DESC =
   "A free audit of your creator presence, benchmarked against the FitBodega 100: concrete improvements, each one anchored to how a ranked name handles it. Gyms, studios, and coaches can run it too.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: brandedTitle(PAGE_TITLE),
   description: PAGE_DESC,
   alternates: { canonical: `${SITE.url}/measure-up` },
   openGraph: {

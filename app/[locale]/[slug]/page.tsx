@@ -8,6 +8,7 @@ import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import { getListingUrl } from "@/lib/utils/listingUrl";
 import { primaryLink, type CreatorProfile } from "@/lib/creators/profile";
 import { Clock, Calendar, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { brandedTitle } from "@/lib/seo/title";
 
 /**
  * Root-level article route — /:slug
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     rawDesc.length <= 160 ? rawDesc : `${rawDesc.slice(0, 157).replace(/\s+\S*$/, "")}...`;
 
   return {
-    title: metaTitle,
+    title: brandedTitle(metaTitle),
     description: metaDesc,
     alternates: { canonical: `${SITE.url}/${slug}` },
     openGraph: {
