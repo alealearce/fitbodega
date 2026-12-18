@@ -54,6 +54,15 @@ async function verify(request: NextRequest) {
     // Email link flow (signup confirmation, password reset, magic link)
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
     if (error) {
+      // A token_hash works once. People reopen the email after the link has
+      // already signed them in (VendorRoster 2026-11-05: four more taps after
+      // a good sign-in, each one landing on the login error). If this browser
+      // already has a session, send them on instead of to the error page.
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        console.warn('[auth/callback] used link reopened by a signed-in visitor, sent on');
+        return NextResponse.redirect(`${origin}${next}`);
+      }
       console.error('[auth/callback] verifyOtp error:', error.message);
       return NextResponse.redirect(`${origin}${loginPath}?error=auth_error`);
     }
