@@ -8,6 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { ChatWidget } from "@/components/chatbot/ChatWidget";
 import { SITE } from "@/lib/config/site";
 import "@/app/globals.css";
 
@@ -73,7 +74,9 @@ const organizationSchema = {
   ],
 };
 
-// WebSite schema: names the site and its publisher for the branded result.
+// WebSite schema with SearchAction — signals the site's primary search box to
+// Google and feeds the branded sitelinks block (the multi-link snippet under
+// the brand result), surfacing our hub pages rather than individual listings.
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -81,6 +84,14 @@ const websiteSchema = {
   url: SITE.url,
   description: SITE.description,
   publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE.url}/search?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 export default async function LocaleLayout({
@@ -116,6 +127,7 @@ export default async function LocaleLayout({
           <Navbar />
           <main>{children}</main>
           <Footer />
+          <ChatWidget />
         </NextIntlClientProvider>
         {/* GA4 loads after window.onload, off the LCP path. */}
         <Script

@@ -1,43 +1,31 @@
 import { SITE } from '@/lib/config/site';
-import { allPosts, JOURNAL_SECTIONS } from '@/lib/journal';
-import { TOP100_LISTS } from '@/components/top100/lists';
-import payData from '@/data/deal-radar/brands-that-pay.json';
 
 const BASE = SITE.url;
 
-export const dynamic = 'force-static';
+export const revalidate = 86400;
 
-export function GET() {
-  const posts = allPosts().length;
-  const lists = TOP100_LISTS.map((l) => `- [${l.title}](${BASE}${l.slug}): ${l.desc}.`).join('\n');
-  const sections = JOURNAL_SECTIONS.map(
-    (s) => `- [${s.label}](${BASE}/community?category=${s.id}): ${s.count} ${s.count === 1 ? 'article' : 'articles'}.`,
-  ).join('\n');
+export async function GET() {
   const body = `# ${SITE.name}
 
 > ${SITE.description}
 
-${SITE.name} is a fitness and recovery magazine. It publishes three things: the FitBodega 100 (ranked lists of creators, gyms, coaches, retreats and recovery spaces, each with its scoring method), the Journal (${posts} articles on training, recovery and the creator business), and a report on what brands pay fitness creators. The site has no accounts, no forms and nothing for sale.
-
-## Rankings
-
-- [The FitBodega 100](${BASE}/top-100): The index of every ranked list.
-${lists}
-- [Vancouver 50](${BASE}/top-50-fitness-influencers-vancouver): The 50 people who move fitness in Vancouver.
-
-## The report
-
-- [Brands that pay fitness creators](${BASE}/brands-that-pay-fitness-creators): What ${payData.listings.length} paid listings from fitness brands offered creators over ${payData.meta.weeksScanned} weeks of 2026: price per video, monthly deals, contract terms, the brands to pitch, and seven checks before saying yes.
-
-## The Journal
-
-- [The Journal](${BASE}/community): Every article, newest first.
-${sections}
-- [RSS feed](${BASE}/feed.xml)
+${SITE.name} is the fitness creator network: we rank fitness creators (the FitBodega 100, reviewed monthly), track the brands actively paying for creator content (the Deal Radar, updated weekly), and connect the two. Brands post deals free; creators join the Deal Radar email and complete a profile so brands can find them.
 
 ## About
 
-- [About ${SITE.name}](${BASE}/about): Who makes the magazine.
+- [About ${SITE.name}](${BASE}/about): Mission, story, and the team behind the network.
+- [The Journal](${BASE}/community): Stories on the creators, coaches, and industry shaping training culture.
+
+## Rankings
+
+- [The FitBodega 100](${BASE}/top-100): Monthly world rankings across nine lists — influencers, gyms, retreats, coaches, and more.
+- [Measure Up](${BASE}/measure-up): Free audit of any fitness presence, benchmarked against the 100.
+
+## The Deal Radar
+
+- [The Deal Board](${BASE}/deals): Fitness brand deals creators can take today, kept separate from weekly intelligence on the brands buying creator content elsewhere.
+- [For Brands](${BASE}/for-brands): Post a brand deal, UGC brief, or ambassador program — free, reviewed by hand before it goes live.
+- [For Creators](${BASE}/creators): Join the weekly Deal Radar email, then complete a profile so brands browsing the network can find you.
 
 ## Contact
 

@@ -4,15 +4,15 @@ import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "About — The Magazine of Training Culture",
-  description: `${SITE.name} is a fitness magazine made by a marketing team that trains: Top 100 rankings, the Journal, and a report on what brands pay fitness creators.`,
+  title: "About — The Fitness Creator Network",
+  description: `${SITE.name} is a professional marketing team with a passion for fitness — connecting training culture with its creators through rankings, stories, and campaigns backed by 15 years in paid media.`,
   alternates: { canonical: `${SITE.url}/about` },
 };
 
 /**
  * About — a manifesto, not an SEO asset.
- * FitBodega is a magazine made by a marketing team: the 100 is the
- * ranking, The Journal is the stories, the report is the money, and the FitBodega Vancouver FC
+ * FitBodega is a marketing team for training culture: the 100 is the
+ * ranking, The Journal is the stories, and the FitBodega Vancouver FC
  * sponsorship photos are the receipts — we've sponsored fitness before.
  */
 export default function AboutPage() {
@@ -33,24 +33,23 @@ export default function AboutPage() {
             <p className="font-sans text-label-md uppercase text-primary">The Story</p>
           </div>
           <h1 className="font-serif text-display-xl uppercase text-on-surface max-w-5xl">
-            A magazine for
+            Connecting training culture
             {' '}<br />
-            <span className="text-primary">training culture</span>.
+            with <span className="text-primary">its creators</span>.
           </h1>
           <div className="max-w-2xl mt-10 space-y-6 font-sans text-lg text-on-surface-variant leading-relaxed">
             <p>
-              {SITE.name} is made by a marketing team — professional, experienced, and
+              {SITE.name} is a marketing team — professional, experienced, and
               obsessed with fitness. Fifteen years in customer acquisition and
               paid media across Google and Meta, now pointed at the world we
               train in.
             </p>
             <p>
-              We rank the people and places at the top of the field, report on
-              what brands pay the creators who train, and write guides to
-              training and recovery.
+              We rank the creators shaping training culture, tell their stories
+              in the Journal, and connect them with the brands that fuel it.
             </p>
             <p className="text-on-surface">
-              Three things to read. Nothing to sign up for.
+              {SITE.name} is the fitness creator network.
             </p>
           </div>
         </div>
@@ -153,18 +152,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── What we publish — three pillars, typographic ── */}
+      {/* ── How it works — three pillars, typographic ── */}
       <section className="py-24 lg:py-32 bg-bg">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-16">
+          <div className="grid lg:grid-cols-2 gap-16">
             <div>
               <p className="font-sans text-label-sm text-on-surface-variant mb-4">01</p>
               <h3 className="font-serif text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-on-surface">
                 The FitBodega 100
               </h3>
               <p className="font-sans text-base text-on-surface-variant leading-relaxed mt-5 max-w-md">
-                The rankings. A hundred names per list, each one scored and
-                placed, with the method printed on the page.
+                The ranking. Who&apos;s rising, who&apos;s credible, and who&apos;s
+                worth a brand&apos;s attention — reviewed monthly.
               </p>
               <Link
                 href="/top-100"
@@ -180,8 +179,8 @@ export default function AboutPage() {
                 The Journal
               </h3>
               <p className="font-sans text-base text-on-surface-variant leading-relaxed mt-5 max-w-md">
-                The stories and the guides. Creators, coaches, and how to
-                train, recover and get paid.
+                The stories. Creators, coaches, and the industry shaping training
+                culture — and what&apos;s next.
               </p>
               <Link
                 href="/community"
@@ -191,45 +190,62 @@ export default function AboutPage() {
                 <ArrowUpRight size={15} />
               </Link>
             </div>
-            <div>
-              <p className="font-sans text-label-sm text-on-surface-variant mb-4">03</p>
-              <h3 className="font-serif text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-on-surface">
-                The Report
-              </h3>
-              <p className="font-sans text-base text-on-surface-variant leading-relaxed mt-5 max-w-md">
-                The money. What brands pay fitness creators, from the paid
-                listings we read over nineteen weeks.
-              </p>
-              <Link
-                href="/brands-that-pay-fitness-creators"
-                className="inline-flex items-center gap-2 mt-7 font-sans text-label-md uppercase text-on-surface hover:text-primary transition-colors duration-300"
-              >
-                Read the report
-                <ArrowUpRight size={15} />
-              </Link>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ── CTA — one door, the Journal ── */}
+      {/* ── Managed campaigns — deliberately in the background for now ── */}
+      <section id="managed-campaigns" className="py-24 lg:py-32 bg-surface-low scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-7 h-[3px] bg-primary" aria-hidden />
+              <p className="font-sans text-label-md uppercase text-primary">Managed campaigns</p>
+            </div>
+            <h2 className="font-serif text-display-sm uppercase text-on-surface">
+              When a listing is not enough
+            </h2>
+            <p className="font-sans text-base text-on-surface-variant leading-relaxed mt-5">
+              The marketplace is self-serve and free. For brands that want the work done,
+              we also run a small number of managed creator campaigns — creator selection
+              from the network, deal negotiation, paid amplification of the content, and
+              reporting in plain numbers. Built and run by a 15-year customer-acquisition
+              operator. Write to{" "}
+              <a href={`mailto:${SITE.supportEmail}`} className="text-on-surface hover:text-primary underline">
+                {SITE.supportEmail}
+              </a>{" "}
+              with what you sell and who buys it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA — two doors ── */}
       <section className="bg-lime-gradient">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
           <h2 className="font-serif text-display-lg uppercase text-primary-on max-w-3xl">
-            Start with the Journal.
+            Building a brand?
+            {' '}<br />
+            Creating fitness content?
           </h2>
           <p className="font-sans text-lg text-primary-on/80 max-w-xl mt-6">
-            Corrections, disputes, and names we should be tracking:{" "}
-            <a href={`mailto:${SITE.supportEmail}`} className="font-bold underline underline-offset-4">
-              {SITE.supportEmail}
-            </a>
+            Brands get creator campaigns run like media buys. Creators get
+            ranked, featured, and first look at deals.
           </p>
           <div className="flex flex-wrap items-center gap-4 mt-10">
             <Link
-              href="/community"
+              href="/for-brands"
               className="inline-flex items-center gap-2 px-8 py-4 bg-bg text-on-surface font-sans text-sm font-bold tracking-wide uppercase transition-opacity duration-400 hover:opacity-90"
             >
-              Read the Journal
+              For Brands
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link
+              href="/creators"
+              className="inline-flex items-center gap-2 px-8 py-4 text-primary-on font-sans text-sm font-bold tracking-wide uppercase transition-opacity duration-400 hover:opacity-80"
+              style={{ boxShadow: "inset 0 0 0 1px rgba(22,25,0,0.4)" }}
+            >
+              For Creators
               <ArrowUpRight size={16} />
             </Link>
           </div>

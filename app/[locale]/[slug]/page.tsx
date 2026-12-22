@@ -2,8 +2,10 @@ import { safeJsonLd } from "@/lib/jsonLd";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPost, latestPosts, allPosts, type BlogPost, type PostCard } from "@/lib/journal";
+import { createClient } from "@/lib/supabase/server";
+import type { BlogPost } from "@/lib/supabase/types";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
+import { primaryLink, type CreatorProfile } from "@/lib/creators/profile";
 import { Clock, Calendar, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { brandedTitle } from "@/lib/seo/title";
 
@@ -15,18 +17,20 @@ import { brandedTitle } from "@/lib/seo/title";
  * All Journal posts (migrated + future) render here; /community is the index.
  */
 
-// Every post is known at build time; an unknown slug is a 404.
-export function generateStaticParams() {
-  return allPosts().map((p) => ({ slug: p.slug }));
-}
-
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const data = getPost(slug);
+  const supabase  = await createClient();
+
+  const { data } = await supabase
+    .from("blog_posts")
+    .select("*")
+    .eq("slug", slug)
+    .eq("is_published", true)
+    .single();
 
   if (!data) return { title: "Post Not Found" };
 
@@ -61,10 +65,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const supabase  = await createClient();
+
+  const [postRes, relatedRes] = await Promise.all([
+    supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .single(),
+    supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("is_published", true)
+      .neq("slug", slug)
+      .order("published_at", { ascending: false })
+      .limit(3),
+  ]);
+
+  const post: BlogPost | null = postRes.data;
   if (!post) notFound();
 
-  const related: PostCard[] = latestPosts(3, { not: slug });
+  const related: BlogPost[] = relatedRes.data ?? [];
+
+  // Creator Spotlight cross-link: the featured creator, via spotlight_post_id.
+  let creator: Pick<CreatorProfile, "name" | "niche" | "primary_platform" | "instagram" | "tiktok" | "youtube" | "website"> | null = null;
+  if (post.category === "member_spotlight") {
+    const { data: c } = await supabase
+      .from("creator_profiles")
+      .select("name, niche, primary_platform, instagram, tiktok, youtube, website")
+      .eq("spotlight_post_id", post.id)
+      .eq("status", "live")
+      .maybeSingle();
+    creator = c ?? null;
+  }
+  const creatorLink = creator ? primaryLink(creator) : null;
 
   const date = new Date(post.published_at ?? post.created_at).toLocaleDateString("en-US", {
     year: "numeric", month: "long", day: "numeric",
@@ -187,24 +222,59 @@ export default async function ArticlePage({ params }: Props) {
             dangerouslySetInnerHTML={{ __html: renderContent(post) }}
           />
 
-          {/* Where to go next: the rankings */}
-          <div className="mt-14 p-8 bg-surface-low">
-            <p className="font-sans text-label-md uppercase text-primary mb-3">
-              The FitBodega 100
-            </p>
-            <p className="font-serif text-xl font-extrabold uppercase tracking-tight text-on-surface mb-2">
-              Who leads the field.
-            </p>
-            <p className="font-sans text-sm text-on-surface-variant mb-6">
-              The 100 gyms, recovery spaces, coaches and creators we rank, list by list.
-            </p>
-            <Link
-              href="/top-100"
-              className="inline-flex items-center bg-primary text-primary-on font-sans text-label-sm uppercase px-6 py-3.5 hover:opacity-90 transition-opacity"
-            >
-              See the lists
-            </Link>
-          </div>
+          {/* CTA: the creator's card on creator posts, otherwise the Top 100 block */}
+          {creator ? (
+            <div className="mt-14 p-8 bg-surface-low">
+              <p className="font-sans text-label-md uppercase text-primary mb-3">
+                In the Creator Network
+              </p>
+              <p className="font-serif text-xl font-extrabold uppercase tracking-tight text-on-surface mb-2">
+                {creator.name}
+              </p>
+              <p className="font-sans text-sm text-on-surface-variant mb-6">
+                {creator.niche}. Brands: {creator.name} is open to work through the {SITE.name} creator network.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {creatorLink && (
+                  <a
+                    href={creatorLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-primary text-primary-on font-sans text-label-sm uppercase px-6 py-3.5 hover:opacity-90 transition-opacity"
+                  >
+                    {creatorLink.label}
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
+                <Link
+                  href="/for-brands"
+                  className="inline-flex items-center gap-2 font-sans text-label-sm uppercase px-6 py-3.5 text-on-surface hover:text-primary transition-colors"
+                  style={{ boxShadow: "inset 0 0 0 1px rgba(72,72,71,0.3)" }}
+                >
+                  Work with creators
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-14 p-8 bg-surface-low">
+              <p className="font-sans text-label-md uppercase text-primary mb-3">
+                The FitBodega 100
+              </p>
+              <p className="font-serif text-xl font-extrabold uppercase tracking-tight text-on-surface mb-2">
+                Who leads the field.
+              </p>
+              <p className="font-sans text-sm text-on-surface-variant mb-6">
+                The 100 gyms, recovery spaces, coaches and creators we rank, list by list.
+              </p>
+              <Link
+                href="/top-100"
+                className="inline-flex items-center bg-primary text-primary-on font-sans text-label-sm uppercase px-6 py-3.5 hover:opacity-90 transition-opacity"
+              >
+                See the lists
+              </Link>
+            </div>
+          )}
         </div>
       </article>
 
@@ -260,7 +330,8 @@ export default async function ArticlePage({ params }: Props) {
  */
 function renderContent(post: BlogPost): string {
   const content = post.content ?? "";
-  if (post.format === "html") return sanitizeHtml(content);
+  const isHtml = post.generated_by === "wordpress-import" || /^\s*</.test(content);
+  if (isHtml) return sanitizeHtml(content);
   return markdownToHtml(content);
 }
 

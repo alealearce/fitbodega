@@ -12,7 +12,9 @@ import {
 } from "lucide-react";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import SeriesLinks from "@/components/top100/SeriesLinks";
+import HeroClaimLines from "@/components/top100/HeroClaimLines";
 import Top100Ledger, { type LedgerEntry } from "@/components/top100/Ledger";
+import { getClaimedMap } from "@/lib/top100/claims";
 import data from "@/data/top-100/van50.json";
 
 const WEIGHT_ICONS: Record<string, LucideIcon> = {
@@ -61,9 +63,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Claimed-state comes from Supabase — revalidate hourly.
+export const revalidate = 3600;
+
 export default async function Van50Page() {
   const meta = data.meta as { title: string; updated: string };
   const entries = data.entries as unknown as LedgerEntry[];
+  const claimed = await getClaimedMap("van50");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -105,6 +111,7 @@ export default async function Van50Page() {
             founders Vancouver trains with, ranked by the Fitness Influence
             Score.
           </p>
+          <HeroClaimLines />
           <p className="font-sans text-label-sm uppercase text-on-surface-variant mt-8">
             Reviewed monthly · Updated {meta.updated}
           </p>
@@ -162,6 +169,7 @@ export default async function Van50Page() {
           <h2 className="font-serif text-display-md uppercase text-on-surface mb-14">The 50</h2>
           <Top100Ledger
             entries={entries}
+            claim={{ list: "van50", claimed }}
             config={{
               scoreName: "Fitness Influence Score",
               kicker: "Steal this",
