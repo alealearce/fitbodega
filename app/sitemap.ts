@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...hubRoutes,
     { url: `${base}/community`,                         changeFrequency: "daily",   priority: 0.8 },
     { url: `${base}/deals`,                             changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${base}/brands-that-pay-fitness-creators`,  changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/top-100`,                           changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/measure-up`,                        changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/top-100-fitness-influencers`,       changeFrequency: "monthly", priority: 0.9 },
