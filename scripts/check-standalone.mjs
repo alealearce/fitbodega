@@ -73,6 +73,19 @@ for (const p of posts) {
   }
 }
 
+// Every photo named in lib/photos.ts must be in public/photos in both sizes,
+// so a page can never ship with an empty frame.
+{
+  const reg = readFileSync("lib/photos.ts", "utf8");
+  for (const [, id] of reg.matchAll(/id:\s*"([^"]+)"/g)) {
+    for (const w of [900, 2000]) {
+      const f = join("public", "photos", `${id}-${w}.webp`);
+      if (!existsSync(f)) problems.push(`${f} is listed in lib/photos.ts but missing`);
+    }
+  }
+  if (/images\.unsplash\.com/.test(reg)) problems.push("lib/photos.ts loads a photo from another site; copy it into public/photos");
+}
+
 if (problems.length) {
   console.error("FitBodega is a standalone site (see scripts/check-standalone.mjs):\n" + problems.join("\n"));
   process.exit(1);

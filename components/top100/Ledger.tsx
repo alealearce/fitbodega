@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, AlertTriangle, Zap, MapPin, BadgeCheck, ArrowUpRight } from "lucide-react";
+import { ChevronRight, AlertTriangle, Zap, MapPin, BadgeCheck, ArrowUpRight, Globe, Instagram, Youtube, type LucideIcon } from "lucide-react";
 import OpenAnchoredRow from "./OpenAnchoredRow";
 
 // The FitBodega 100 reading experience, shared by all nine list pages:
@@ -57,6 +57,12 @@ const DEFAULT_HANDLE_LABELS: Record<string, string> = {
   strava: "Strava",
 };
 
+// Icons for the link chips; a handle with no icon of its own gets the arrow.
+const HANDLE_ICONS: Record<string, LucideIcon> = {
+  instagram: Instagram,
+  youtube: Youtube,
+};
+
 function handleHref(kind: string, val: string): string | null {
   if (kind === "podcast") return val.startsWith("http") ? val : null;
   return val;
@@ -84,49 +90,65 @@ export default function Top100Ledger({
   const claimHref = (e: LedgerEntry) =>
     claim ? `/top-100/claim?list=${claim.list}&rank=${e.rank}` : null;
 
-  const renderLinks = (e: LedgerEntry) => (
-    <div className="flex flex-wrap gap-x-5 gap-y-1.5 font-sans text-sm">
-      {claimInfo(e) && (
-        <Link
-          href={claimInfo(e)!.url}
-          className="inline-flex items-center gap-1.5 text-primary font-bold hover:underline"
-        >
-          <BadgeCheck size={14} aria-hidden />
-          FitBodega profile
-        </Link>
-      )}
-      {e.website && (
-        <a
-          href={e.website}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          className="text-on-surface font-medium hover:text-primary transition-colors"
-        >
-          Website
-        </a>
-      )}
-      {Object.entries(e.handles ?? {}).map(([kind, val]) => {
-        const href = handleHref(kind, val);
-        const label = labels[kind] ?? kind;
-        return href ? (
+  // Every outbound link is a chip, so a reader sees where to click: the
+  // website is solid lime, each social handle is outlined in lime with its
+  // icon. On the lime podium card the colours flip to the dark olive.
+  const renderLinks = (e: LedgerEntry, lime?: boolean) => {
+    const chip =
+      "inline-flex items-center gap-2 px-3.5 py-2 text-label-sm uppercase transition-colors duration-300";
+    const solid = lime
+      ? "bg-primary-on text-primary hover:bg-bg"
+      : "bg-primary text-primary-on hover:bg-primary-container";
+    const outline = lime
+      ? "text-primary-on shadow-[inset_0_0_0_1px_rgba(22,25,0,0.55)] hover:bg-primary-on hover:text-primary"
+      : "text-primary shadow-[inset_0_0_0_1px_rgba(209,252,0,0.55)] hover:bg-primary hover:text-primary-on";
+    const quiet = lime ? "text-primary-on/60" : "text-on-surface-variant";
+    return (
+      <div className="flex flex-wrap items-center gap-2 font-sans text-sm">
+        {claimInfo(e) && (
+          <Link href={claimInfo(e)!.url} className={`${chip} ${solid}`}>
+            <BadgeCheck size={13} aria-hidden />
+            FitBodega profile
+          </Link>
+        )}
+        {e.website && (
           <a
-            key={kind}
-            href={href}
+            href={e.website}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="text-on-surface hover:text-primary transition-colors"
+            className={`${chip} ${solid}`}
           >
-            {label}
+            <Globe size={13} aria-hidden />
+            Website
+            <ArrowUpRight size={12} aria-hidden />
           </a>
-        ) : (
-          <span key={kind} className="text-on-surface-variant">
-            {label}: {val}
-          </span>
-        );
-      })}
-      {e.reach && <span className="text-on-surface-variant">{e.reach}</span>}
-    </div>
-  );
+        )}
+        {Object.entries(e.handles ?? {}).map(([kind, val]) => {
+          const href = handleHref(kind, val);
+          const label = labels[kind] ?? kind;
+          const Icon = HANDLE_ICONS[kind];
+          return href ? (
+            <a
+              key={kind}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className={`${chip} ${outline}`}
+            >
+              {Icon && <Icon size={13} aria-hidden />}
+              {label}
+              <ArrowUpRight size={12} aria-hidden />
+            </a>
+          ) : (
+            <span key={kind} className={quiet}>
+              {label}: {val}
+            </span>
+          );
+        })}
+        {e.reach && <span className={`${quiet} ml-1`}>{e.reach}</span>}
+      </div>
+    );
+  };
 
   const renderTakeaway = (e: LedgerEntry, lime?: boolean) =>
     e.takeaway ? (
@@ -250,9 +272,7 @@ export default function Top100Ledger({
         <p className={`font-sans text-sm mt-3 ${i === 0 ? "text-primary-on/80" : "text-on-surface"}`}>{e.who}</p>
         <p className={`font-sans text-sm italic mt-1.5 ${i === 0 ? "text-primary-on/60" : "text-on-surface-variant"}`}>{e.why}</p>
         {renderTakeaway(e, i === 0)}
-        <div className={`mt-4 ${i === 0 ? "[&_a]:!text-primary-on [&_span]:!text-primary-on/60" : ""}`}>
-          {renderLinks(e)}
-        </div>
+        <div className="mt-5">{renderLinks(e, i === 0)}</div>
         {renderClaimCta(e, i === 0)}
       </div>
     </div>

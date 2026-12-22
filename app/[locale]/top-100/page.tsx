@@ -1,6 +1,7 @@
 import { safeJsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
+import CinePhoto from "@/components/ui/CinePhoto";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import { TOP100_LISTS } from "@/components/top100/lists";
 import Top100Card from "@/components/top100/Top100Card";
@@ -95,8 +96,9 @@ export default function Top100HubPage() {
       />
 
       {/* ── Hero ── */}
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-24 bg-bg">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="relative overflow-hidden pt-48 pb-16 lg:pt-72 lg:pb-20 bg-bg">
+        <CinePhoto photo="crowd" priority push />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-7 h-[3px] bg-primary" aria-hidden />
             <p className="font-sans text-label-md uppercase text-primary">

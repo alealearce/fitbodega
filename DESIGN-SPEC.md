@@ -1,8 +1,32 @@
 # FitBodega — Design Spec (BINDING)
 
-Design system: **"The Brutalist Sanctuary"** — dark, editorial, Equinox-grade.
-Source of truth for tokens: `tailwind.config.ts` + `lib/config/site.ts` (COLORS).
-Full creative rationale: `/Users/alejandroarce/Claude Code/FITBODEGA.COM/IMAGES/Website style/DESIGN.md`
+Design system: **"Cinematic Training"** (set 2026-12-22, replaces the type-only
+"Brutalist Sanctuary" look; its corners, surfaces and lime are kept). The
+references are Nike Running and Satisfy: dark, photograph-led, film-like.
+Source of truth for tokens: `tailwind.config.ts` + `app/globals.css` +
+`lib/config/site.ts` (COLORS). Photos: `lib/photos.ts`.
+
+## The four parts of the look
+
+1. **Photographs lead, type follows.** Every top-level page opens on a full
+   frame (`components/ui/CinePhoto.tsx`). Headlines are kept small enough that
+   the picture is what a reader sees first (his note, 2026-12-22: "make the
+   letters a bit smaller so the graphics stand out"). Do not scale type back up.
+2. **One grade on every photo.** `CinePhoto` applies `.cine-grade` (less
+   colour, more contrast, darker) and a scrim. Never place a raw photo.
+3. **Film grain** over the whole page (`body::after` in `globals.css`).
+4. **Lime is a signal, not a surface.** Kicker bars, one italic line in a
+   headline, numbers, buttons and links. No full lime sections; the one lime
+   block left is the number-one card on each Top 100 list.
+
+## Photography
+
+- Files live in `/public/photos` as `<id>-900.webp` and `<id>-2000.webp`, and
+  are listed in `lib/photos.ts`. The build fails if a listed photo has no file.
+- Free-licence stock for now. A photo never claims to show a named gym, person
+  or place on a list: captions state counts and dates, nothing about the frame.
+- People in motion, low light, weather, real sweat. No studio stock smiles, no
+  illustration.
 
 ## Non-negotiables
 
@@ -38,24 +62,27 @@ Full creative rationale: `/Users/alejandroarce/Claude Code/FITBODEGA.COM/IMAGES/
 
 ## Typography
 
-- Display headings: `font-serif` (= Manrope) + `font-extrabold` + `uppercase` +
-  `tracking-tight`. Scale up aggressively: `text-display-xl/lg/md/sm`.
-- Body/UI: `font-sans` (= Inter).
-- Labels/kickers: `text-label-md` or `text-label-sm` + `uppercase` (pre-tracked).
+- Display headings: `font-serif` (= Barlow Condensed 800) + `uppercase`. Use the
+  scale `text-display-2xl/xl/lg/md/sm`; italic + `text-primary` marks the one
+  line that matters in a headline.
+- Body: `font-sans` (= Inter).
+- Labels, kickers, counts, buttons: `text-label-md` / `text-label-sm` +
+  `uppercase`. These are always IBM Plex Mono (forced in `globals.css`).
 - Kicker pattern used everywhere:
   ```tsx
   <div className="flex items-center gap-3 mb-4">
     <span className="w-7 h-[3px] bg-primary" aria-hidden />
-    <p className="font-sans text-label-md uppercase text-primary">Kicker text</p>
+    <p className="text-label-md uppercase text-primary">Kicker text</p>
   </div>
   ```
 
 ## Components
 
-- **Primary button:** `px-8 py-4 bg-primary text-primary-on font-sans text-sm font-bold tracking-wide uppercase hover:opacity-90` (or `bg-lime-gradient` for hero CTAs).
+- **Primary button:** `px-8 py-4 bg-primary text-primary-on text-label-md uppercase hover:opacity-90`.
 - **Secondary button:** transparent bg + ghost border via inset box-shadow + `uppercase`.
 - **Chips/filters:** rectangular. Unselected `bg-surface-input text-on-surface`, selected `bg-primary text-primary-on`, both `text-label-sm uppercase px-4 py-2.5`.
-- **Cards:** photography-first with `bg-card-scrim` overlay for text legibility; text overlaid at image base. See `components/directory/ListingCard.tsx` for the canonical example.
+- **Cards:** a `CinePhoto` behind, text at the base of the frame. See `components/top100/Top100Card.tsx`.
+- **Outbound links on the lists:** always a chip a reader can spot. Website = solid lime with a globe; each social profile = lime outline with its icon; both end in an arrow. See `renderLinks` in `components/top100/Ledger.tsx`.
 - **Lists:** separate with 24–32px whitespace, never `divide-y`, never `border-b`. Big typographic index rows (see "The Index" on the homepage `app/[locale]/page.tsx`).
 - **Inputs:** `bg-surface-input` block, no border; focus state = ghost-border inset shadow in lime at 40%: `focus:shadow-[inset_0_0_0_1px_rgba(209,252,0,0.4)]`.
 - **Nav/overlays:** `bg-bg/70 backdrop-blur-glass`.

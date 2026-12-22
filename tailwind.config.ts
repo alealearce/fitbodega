@@ -1,6 +1,7 @@
 /**
  * tailwind.config.ts — FitBodega
- * Design System: "The Brutalist Sanctuary"
+ * Design System: "The Brutalist Sanctuary", cinematic draft (2026-12-22):
+ * condensed display type, mono labels, graded photography, film grain.
  * Dark-mode default. Depth via tonal layering, never borders or shadows.
  * Every radius is 0 — sharpness is the system's signature.
  * Colors must stay in sync with COLORS in lib/config/site.ts
@@ -66,22 +67,33 @@ const config: Config = {
       },
       fontFamily: {
         // font-serif carries the display role app-wide (Manrope, per DESIGN.md)
-        serif: ["var(--font-serif)", "Manrope", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Barlow Condensed", "Impact", "sans-serif"],
+        mono:  ["var(--font-mono)", "IBM Plex Mono", "ui-monospace", "monospace"],
         sans:  ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
       },
       fontSize: {
-        "display-xl": ["clamp(3.5rem, 8vw, 6rem)", { lineHeight: "0.95", letterSpacing: "-0.03em", fontWeight: "800" }],
-        "display-lg": ["3.5rem",  { lineHeight: "1.0",  letterSpacing: "-0.02em",  fontWeight: "800" }],
-        "display-md": ["2.75rem", { lineHeight: "1.05", letterSpacing: "-0.02em",  fontWeight: "800" }],
-        "display-sm": ["2rem",    { lineHeight: "1.1",  letterSpacing: "-0.01em",  fontWeight: "800" }],
-        "label-md":   ["0.75rem", { lineHeight: "1.2",  letterSpacing: "0.1em",    fontWeight: "700" }],
-        "label-sm":   ["0.6875rem", { lineHeight: "1.2", letterSpacing: "0.12em",  fontWeight: "700" }],
+        // Condensed display face: sizes run larger than a normal-width face would.
+        "display-2xl": ["clamp(2.75rem, 6.4vw, 6.5rem)", { lineHeight: "0.9", letterSpacing: "-0.015em", fontWeight: "800" }],
+        "display-xl": ["clamp(2.5rem, 5.4vw, 5.25rem)", { lineHeight: "0.92", letterSpacing: "-0.01em", fontWeight: "800" }],
+        "display-lg": ["3.25rem",  { lineHeight: "0.92", letterSpacing: "-0.01em",  fontWeight: "800" }],
+        "display-md": ["2.5rem",  { lineHeight: "0.95", letterSpacing: "-0.005em", fontWeight: "800" }],
+        "display-sm": ["2rem",  { lineHeight: "1.0",  letterSpacing: "0",        fontWeight: "800" }],
+        // Labels are set in the mono face (see globals.css), like a film slate.
+        "label-md":   ["0.75rem", { lineHeight: "1.3",  letterSpacing: "0.14em",   fontWeight: "500" }],
+        "label-sm":   ["0.6875rem", { lineHeight: "1.3", letterSpacing: "0.14em",  fontWeight: "500" }],
       },
       boxShadow: {
         // No drop shadows in this system — ambient tint glow only (4%)
         float: "0 0 60px 0 rgba(209, 252, 0, 0.04)",
         card:  "none",
         glow:  "0 0 60px 0 rgba(209, 252, 0, 0.04)",
+      },
+      keyframes: {
+        // Slow push-in on hero photography, the one camera move the system allows
+        "push-in": { "0%": { transform: "scale(1)" }, "100%": { transform: "scale(1.09)" } },
+      },
+      animation: {
+        "push-in": "push-in 24s ease-out both",
       },
       backdropBlur: {
         glass: "20px",

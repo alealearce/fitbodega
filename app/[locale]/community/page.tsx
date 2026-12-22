@@ -1,3 +1,4 @@
+import CinePhoto from "@/components/ui/CinePhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -46,15 +47,16 @@ export default async function CommunityPage(
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-16 bg-bg">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="relative overflow-hidden pt-48 pb-16 lg:pt-64 bg-bg mb-12">
+        <CinePhoto photo="barbell" priority push />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-4">
             <span className="w-7 h-[3px] bg-primary" aria-hidden />
             <p className="font-sans text-label-md uppercase text-primary">
               {COPY.communitySection.kicker}
             </p>
           </div>
-          <h1 className="font-serif text-display-md uppercase text-on-surface mb-4">
+          <h1 className="font-serif text-display-xl uppercase text-on-surface mb-4">
             {COPY.communitySection.title}
           </h1>
           <p className="font-sans text-lg text-on-surface-variant max-w-xl leading-relaxed">

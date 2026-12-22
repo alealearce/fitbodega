@@ -1,6 +1,6 @@
 import { safeJsonLd } from "@/lib/jsonLd";
 import type { Metadata } from "next";
-import { Manrope, Inter } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Mono, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { routing } from "@/routing";
@@ -11,12 +11,21 @@ import Footer from "@/components/layout/Footer";
 import { SITE } from "@/lib/config/site";
 import "@/app/globals.css";
 
-// Display voice — Manrope, bold and tight (--font-serif carries the display
-// role app-wide per the Brutalist Sanctuary system).
-const manrope = Manrope({
+// Display voice: Barlow Condensed, heavy and tall, the sports-poster face
+// (--font-serif carries the display role app-wide).
+const display = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
+  display: "swap",
+});
+
+// Label voice: mono, for kickers, counts and captions (the film-slate line).
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -101,7 +110,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${manrope.variable} ${inter.variable}`}
+      className={`${display.variable} ${mono.variable} ${inter.variable}`}
     >
       <body className="font-sans bg-bg text-on-surface antialiased">
         <script
