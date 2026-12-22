@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
+import { safeJsonLd } from "@/lib/jsonLd";
 import data from "@/data/deal-radar/brands-that-pay.json";
 
 // A fixed page. Every number on it is counted from the data file at build
@@ -224,7 +225,7 @@ export default function BrandsThatPayPage() {
     <main className="bg-bg">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
 
       {/* ── Hero ── */}
