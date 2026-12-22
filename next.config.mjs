@@ -5,15 +5,8 @@ const withNextIntl = createNextIntlPlugin('./i18n.ts');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  // Ensure the social-card logo PNGs are bundled into the serverless function
-  // (the image route reads them from public/social via fs at render time).
-  outputFileTracingIncludes: {
-    '/api/social/image': ['./public/social/**'],
-  },
-
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' },
       { hostname: 'fitbodega.com' },
       { protocol: 'https', hostname: '**' },
     ],
@@ -68,6 +61,29 @@ const nextConfig = {
       { source: '/health-food-stores', destination: '/top-100-health-food-stores', permanent: true },
       { source: '/health-food-stores/:path*', destination: '/top-100-health-food-stores', permanent: true },
       { source: '/llms-full.txt', destination: '/llms.txt', permanent: true },
+
+      // ── The site went standalone 2026-12 (no database, no accounts, no
+      // forms). The deal pages land on the fixed report built from their data;
+      // the account pages go home and stay temporary in case sign-in returns.
+      { source: '/deals', destination: '/brands-that-pay-fitness-creators', permanent: true },
+      { source: '/deals/:path*', destination: '/brands-that-pay-fitness-creators', permanent: true },
+      { source: '/creators', destination: '/brands-that-pay-fitness-creators', permanent: true },
+      { source: '/creators/:path*', destination: '/brands-that-pay-fitness-creators', permanent: true },
+      { source: '/for-brands', destination: '/brands-that-pay-fitness-creators', permanent: true },
+      { source: '/for-brands/:path*', destination: '/brands-that-pay-fitness-creators', permanent: true },
+      { source: '/measure-up', destination: '/top-100', permanent: true },
+      { source: '/measure-up/:path*', destination: '/top-100', permanent: true },
+      { source: '/top-100/claim', destination: '/top-100', permanent: true },
+      { source: '/top-100/claim/:path*', destination: '/top-100', permanent: true },
+      { source: '/login', destination: '/', permanent: false },
+      { source: '/signup', destination: '/', permanent: false },
+      { source: '/forgot-password', destination: '/', permanent: false },
+      { source: '/reset-password', destination: '/', permanent: false },
+      { source: '/unsubscribe', destination: '/', permanent: false },
+      { source: '/dashboard', destination: '/', permanent: false },
+      { source: '/dashboard/:path*', destination: '/', permanent: false },
+      { source: '/admin', destination: '/', permanent: false },
+      { source: '/admin/:path*', destination: '/', permanent: false },
     ];
   },
 
@@ -78,7 +94,7 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' https: data: blob:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.vercel-insights.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://stats.g.doubleclick.net",
+      "connect-src 'self' https://*.vercel-insights.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://stats.g.doubleclick.net",
       "frame-src 'none'",
       "worker-src 'self' blob:",
       "base-uri 'self'",

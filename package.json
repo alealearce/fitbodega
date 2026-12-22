@@ -6,16 +6,10 @@
     "dev": "next dev",
     "start": "next start",
     "lint": "next lint",
-    "seed": "npx tsx scripts/seed-data.ts",
-    "prebuild": "node scripts/check-safe-html.mjs && node scripts/check-titles.mjs",
+    "prebuild": "node scripts/check-standalone.mjs && node scripts/check-safe-html.mjs && node scripts/check-titles.mjs",
     "build": "next build"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.78.0",
-    "@radix-ui/react-dialog": "^1.1.15",
-    "@radix-ui/react-slot": "^1.2.4",
-    "@supabase/ssr": "^0.8.0",
-    "@supabase/supabase-js": "^2.98.0",
     "@tailwindcss/typography": "^0.5.19",
     "clsx": "^2.1.1",
     "lucide-react": "^0.575.0",
@@ -23,9 +17,7 @@
     "next-intl": "^4.9.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "resend": "^6.9.2",
-    "tailwind-merge": "^3.5.0",
-    "zod": "^4.3.6"
+    "tailwind-merge": "^3.5.0"
   },
   "browserslist": [
     "last 2 Chrome versions",
