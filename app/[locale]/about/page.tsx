@@ -155,7 +155,7 @@ export default function AboutPage() {
       {/* ── How it works — three pillars, typographic ── */}
       <section className="py-24 lg:py-32 bg-bg">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-16">
+          <div className="grid lg:grid-cols-2 gap-16">
             <div>
               <p className="font-sans text-label-sm text-on-surface-variant mb-4">01</p>
               <h3 className="font-serif text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-on-surface">
@@ -187,23 +187,6 @@ export default function AboutPage() {
                 className="inline-flex items-center gap-2 mt-7 font-sans text-label-md uppercase text-on-surface hover:text-primary transition-colors duration-300"
               >
                 Read the Journal
-                <ArrowUpRight size={15} />
-              </Link>
-            </div>
-            <div>
-              <p className="font-sans text-label-sm text-on-surface-variant mb-4">03</p>
-              <h3 className="font-serif text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-on-surface">
-                The Directory
-              </h3>
-              <p className="font-sans text-base text-on-surface-variant leading-relaxed mt-5 max-w-md">
-                The world they train in. Recovery studios, gyms, coaches, clubs,
-                nutritionists, stores, and youth sports.
-              </p>
-              <Link
-                href="/directory"
-                className="inline-flex items-center gap-2 mt-7 font-sans text-label-md uppercase text-on-surface hover:text-primary transition-colors duration-300"
-              >
-                Explore the network
                 <ArrowUpRight size={15} />
               </Link>
             </div>
@@ -266,13 +249,6 @@ export default function AboutPage() {
               <ArrowUpRight size={16} />
             </Link>
           </div>
-          <Link
-            href="/submit"
-            className="mt-8 inline-flex items-center gap-2 font-sans text-label-md uppercase text-primary-on/70 hover:text-primary-on transition-colors duration-300"
-          >
-            Own a gym or studio? List your space
-            <ArrowUpRight size={14} />
-          </Link>
         </div>
       </section>
     </>

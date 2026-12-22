@@ -3,9 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import type { BlogPost, Listing } from "@/lib/supabase/types";
+import type { BlogPost } from "@/lib/supabase/types";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
-import { getListingUrl } from "@/lib/utils/listingUrl";
 import { primaryLink, type CreatorProfile } from "@/lib/creators/profile";
 import { Clock, Calendar, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { brandedTitle } from "@/lib/seo/title";
@@ -89,21 +88,9 @@ export default async function ArticlePage({ params }: Props) {
 
   const related: BlogPost[] = relatedRes.data ?? [];
 
-  // Member Spotlight cross-link: the featured member's listing, found via
-  // listings.story_post_id (set when the spotlight was published).
-  let member: Pick<Listing, "name" | "type" | "slug" | "tagline" | "city"> | null = null;
-  if (post.category === "member_spotlight") {
-    const { data: m } = await supabase
-      .from("listings")
-      .select("name, type, slug, tagline, city")
-      .eq("story_post_id", post.id)
-      .eq("status", "approved")
-      .maybeSingle();
-    member = m ?? null;
-  }
   // Creator Spotlight cross-link: the featured creator, via spotlight_post_id.
   let creator: Pick<CreatorProfile, "name" | "niche" | "primary_platform" | "instagram" | "tiktok" | "youtube" | "website"> | null = null;
-  if (post.category === "member_spotlight" && !member) {
+  if (post.category === "member_spotlight") {
     const { data: c } = await supabase
       .from("creator_profiles")
       .select("name, niche, primary_platform, instagram, tiktok, youtube, website")
@@ -235,28 +222,8 @@ export default async function ArticlePage({ params }: Props) {
             dangerouslySetInnerHTML={{ __html: renderContent(post) }}
           />
 
-          {/* CTA — the featured member's profile on spotlight posts,
-              otherwise the generic directory block */}
-          {member ? (
-            <div className="mt-14 p-8 bg-surface-low">
-              <p className="font-sans text-label-md uppercase text-primary mb-3">
-                Now in the Directory
-              </p>
-              <p className="font-serif text-xl font-extrabold uppercase tracking-tight text-on-surface mb-2">
-                {member.name}
-              </p>
-              <p className="font-sans text-sm text-on-surface-variant mb-6">
-                {member.tagline || `Hours, contact, and how to train with them — live on ${SITE.name}${member.city ? ` in ${member.city}` : ""}.`}
-              </p>
-              <Link
-                href={getListingUrl(member.type, member.slug)}
-                className="inline-flex items-center gap-2 bg-primary text-primary-on font-sans text-label-sm uppercase px-6 py-3.5 hover:opacity-90 transition-opacity"
-              >
-                Visit Their Profile
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
-          ) : creator ? (
+          {/* CTA: the creator's card on creator posts, otherwise the Top 100 block */}
+          {creator ? (
             <div className="mt-14 p-8 bg-surface-low">
               <p className="font-sans text-label-md uppercase text-primary mb-3">
                 In the Creator Network
@@ -292,19 +259,19 @@ export default async function ArticlePage({ params }: Props) {
           ) : (
             <div className="mt-14 p-8 bg-surface-low">
               <p className="font-sans text-label-md uppercase text-primary mb-3">
-                The Directory
+                The FitBodega 100
               </p>
               <p className="font-serif text-xl font-extrabold uppercase tracking-tight text-on-surface mb-2">
-                Train it. Recover from it.
+                Who leads the field.
               </p>
               <p className="font-sans text-sm text-on-surface-variant mb-6">
-                Find recovery studios, gyms, coaches, and nutritionists in the {SITE.name} network.
+                The 100 gyms, recovery spaces, coaches and creators we rank, list by list.
               </p>
               <Link
-                href="/recovery"
+                href="/top-100"
                 className="inline-flex items-center bg-primary text-primary-on font-sans text-label-sm uppercase px-6 py-3.5 hover:opacity-90 transition-opacity"
               >
-                Explore the Network
+                See the lists
               </Link>
             </div>
           )}

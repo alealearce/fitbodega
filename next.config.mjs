@@ -31,15 +31,43 @@ const nextConfig = {
       // ── WordPress/WooCommerce-era URLs (old supplement store) ────────────
       // Blog posts already lived at root-level /:slug and keep serving there.
       // Store/category shapes consolidate into the closest directory hub.
-      { source: '/shop',              destination: '/health-food-stores', permanent: true },
-      { source: '/shop/:path*',       destination: '/health-food-stores', permanent: true },
-      { source: '/product/:path*',    destination: '/health-food-stores', permanent: true },
-      { source: '/product-category/:path*', destination: '/health-food-stores', permanent: true },
+      { source: '/shop',              destination: '/top-100-health-food-stores', permanent: true },
+      { source: '/shop/:path*',       destination: '/top-100-health-food-stores', permanent: true },
+      { source: '/product/:path*',    destination: '/top-100-health-food-stores', permanent: true },
+      { source: '/product-category/:path*', destination: '/top-100-health-food-stores', permanent: true },
       { source: '/category/:path*',   destination: '/community', permanent: true },
       { source: '/tag/:path*',        destination: '/community', permanent: true },
       { source: '/author/:path*',     destination: '/community', permanent: true },
       { source: '/blog',              destination: '/community', permanent: true },
       { source: '/blogs/:path*',      destination: '/community', permanent: true },
+
+      // ── The directory was removed 2026-12-21 (24 listings, none claimed, no
+      // search visits). Every old address lands on the closest Top 100 list.
+      { source: '/directory', destination: '/top-100', permanent: true },
+      { source: '/directory/:path*', destination: '/top-100', permanent: true },
+      { source: '/listing', destination: '/top-100', permanent: true },
+      { source: '/listing/:path*', destination: '/top-100', permanent: true },
+      { source: '/claim', destination: '/top-100', permanent: true },
+      { source: '/claim/:path*', destination: '/top-100', permanent: true },
+      { source: '/submit', destination: '/top-100', permanent: true },
+      { source: '/submit/:path*', destination: '/top-100', permanent: true },
+      { source: '/search', destination: '/top-100', permanent: true },
+      { source: '/search/:path*', destination: '/top-100', permanent: true },
+      { source: '/youth-sports', destination: '/top-100', permanent: true },
+      { source: '/youth-sports/:path*', destination: '/top-100', permanent: true },
+      { source: '/gyms', destination: '/top-100-gyms', permanent: true },
+      { source: '/gyms/:path*', destination: '/top-100-gyms', permanent: true },
+      { source: '/recovery', destination: '/top-100-recovery-spaces', permanent: true },
+      { source: '/recovery/:path*', destination: '/top-100-recovery-spaces', permanent: true },
+      { source: '/trainers', destination: '/top-100-online-fitness-coaches', permanent: true },
+      { source: '/trainers/:path*', destination: '/top-100-online-fitness-coaches', permanent: true },
+      { source: '/clubs', destination: '/top-100-run-clubs', permanent: true },
+      { source: '/clubs/:path*', destination: '/top-100-run-clubs', permanent: true },
+      { source: '/nutritionists', destination: '/top-100-nutritionists', permanent: true },
+      { source: '/nutritionists/:path*', destination: '/top-100-nutritionists', permanent: true },
+      { source: '/health-food-stores', destination: '/top-100-health-food-stores', permanent: true },
+      { source: '/health-food-stores/:path*', destination: '/top-100-health-food-stores', permanent: true },
+      { source: '/llms-full.txt', destination: '/llms.txt', permanent: true },
     ];
   },
 

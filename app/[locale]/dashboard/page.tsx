@@ -140,12 +140,6 @@ export default async function DashboardPage() {
               Manage your spaces and profiles
             </p>
           </div>
-          <Link
-            href="/submit"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-on font-sans text-sm font-bold uppercase tracking-wide transition-opacity duration-300 hover:opacity-90 whitespace-nowrap"
-          >
-            + Submit New Listing
-          </Link>
         </div>
 
         {/* Radar subscriber, no profile yet — one prompt, dismissible by ignoring it */}
@@ -215,12 +209,6 @@ export default async function DashboardPage() {
               Share your recovery studio, gym, coaching practice, or nutrition
               service with the network.
             </p>
-            <Link
-              href="/submit"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-primary text-primary-on font-sans text-sm font-bold uppercase tracking-wide transition-opacity duration-300 hover:opacity-90"
-            >
-              Submit Your Listing
-            </Link>
           </div>
         )}
 

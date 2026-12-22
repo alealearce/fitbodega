@@ -210,12 +210,6 @@ export default async function Top100RunClubsPage() {
                 {SITE.email}
               </a>
             </p>
-            <Link
-              href="/submit"
-              className="inline-block mt-8 px-8 py-4 bg-bg text-on-surface font-sans text-sm font-bold tracking-wide uppercase hover:opacity-90 transition-opacity"
-            >
-              List your club on FitBodega
-            </Link>
           </div>
         </div>
       </section>
