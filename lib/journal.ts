@@ -46,9 +46,19 @@ export function getPost(slug: string): BlogPost | null {
 }
 
 /** Newest posts, optionally from one section and without one slug. */
-export function latestPosts(limit: number, opts: { category?: string; not?: string } = {}): PostCard[] {
+// Creator spotlights are profiles a creator sent in, with their own photos.
+// They stay in their section; the front of the magazine leads with our articles.
+export const SPOTLIGHT = "member_spotlight";
+
+export function latestPosts(
+  limit: number,
+  opts: { category?: string; not?: string; editorialOnly?: boolean } = {},
+): PostCard[] {
   return POSTS.filter(
-    (p) => (!opts.category || p.category === opts.category) && p.slug !== opts.not,
+    (p) =>
+      (!opts.category || p.category === opts.category) &&
+      p.slug !== opts.not &&
+      !(opts.editorialOnly && p.category === SPOTLIGHT),
   ).slice(0, limit).map(card);
 }
 
