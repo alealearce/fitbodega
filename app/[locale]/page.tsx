@@ -18,8 +18,9 @@ import gymsList from "@/data/top-100/gyms.json";
 import retreatsList from "@/data/top-100/retreats.json";
 
 // Homepage order (2026-08-20 repositioning): hero → the loop → the board →
-// the FitBodega 100 → the audit → creator spotlight → the Journal. The
-// directory was removed 2026-12-21; its old addresses redirect to the Top 100 lists.
+// the FitBodega 100 → the audit → creator spotlight → the Journal → get
+// featured. The directory is no longer promoted here; its category pages stay
+// live and indexed, reachable from the footer and the Get Featured section.
 
 // Three featured rankings on the homepage; the /top-100 hub carries all nine.
 const FEATURED_TOP100 = [
@@ -276,6 +277,61 @@ export default async function HomePage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* ── Get featured — the business door, a benefit pitch not a browse ── */}
+      <section className="py-24 lg:py-32 bg-bg">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="relative overflow-hidden bg-surface-card px-7 py-10 lg:px-14 lg:py-14">
+            <span
+              aria-hidden
+              className="pointer-events-none select-none absolute -bottom-16 right-4 font-serif font-extrabold leading-none tracking-tighter text-[13rem] text-on-surface/[0.04]"
+            >
+              F
+            </span>
+            <div className="relative max-w-2xl">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-7 h-[3px] bg-primary" aria-hidden />
+                <p className="font-sans text-label-md uppercase text-primary">
+                  {COPY.getFeaturedSection.kicker}
+                </p>
+              </div>
+              <h2 className="font-serif text-display-md uppercase text-on-surface">
+                {COPY.getFeaturedSection.title}
+              </h2>
+              <p className="font-sans text-base text-on-surface-variant mt-5">
+                {COPY.getFeaturedSection.body}
+              </p>
+              <div className="flex flex-wrap items-center gap-4 mt-9">
+                <Link
+                  href="/submit"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-on font-sans text-sm font-bold tracking-wide uppercase transition-opacity duration-400 hover:opacity-90"
+                >
+                  {COPY.getFeaturedSection.cta}
+                  <ArrowUpRight size={16} />
+                </Link>
+                <Link
+                  href="/directory"
+                  className="inline-flex items-center gap-2 px-8 py-4 text-on-surface font-sans text-sm font-bold tracking-wide uppercase transition-colors duration-300 hover:text-primary"
+                  style={{ boxShadow: "inset 0 0 0 1px rgba(72,72,71,0.3)" }}
+                >
+                  See the directory
+                  <ArrowUpRight size={16} />
+                </Link>
+              </div>
+              <p className="font-sans text-sm text-on-surface-variant mt-10">
+                {COPY.getFeaturedSection.partner}{" "}
+                <a
+                  href={`mailto:${SITE.email}?subject=Co-host%20a%20deal%20drop`}
+                  className="text-on-surface hover:text-primary underline"
+                >
+                  {COPY.getFeaturedSection.partnerCta}
+                </a>
+                .
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </>

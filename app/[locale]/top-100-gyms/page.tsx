@@ -210,6 +210,12 @@ export default async function Top100GymsPage() {
                 {SITE.email}
               </a>
             </p>
+            <Link
+              href="/submit"
+              className="inline-block mt-8 px-8 py-4 bg-bg text-on-surface font-sans text-sm font-bold tracking-wide uppercase hover:opacity-90 transition-opacity"
+            >
+              List your gym on FitBodega
+            </Link>
           </div>
         </div>
       </section>

@@ -205,6 +205,12 @@ export default function Top100HubPage() {
                 {SITE.email}
               </a>
             </p>
+            <Link
+              href="/submit"
+              className="inline-block mt-8 px-8 py-4 bg-primary text-primary-on font-sans text-sm font-bold tracking-wide uppercase hover:opacity-90 transition-opacity"
+            >
+              List your space on FitBodega
+            </Link>
           </div>
         </div>
       </section>

@@ -1,15 +1,6 @@
 import Link from "next/link";
 import { Mail, ArrowUpRight } from "lucide-react";
-import { SITE } from "@/lib/config/site";
-
-const LISTS = [
-  { label: "Gyms", href: "/top-100-gyms" },
-  { label: "Recovery spaces", href: "/top-100-recovery-spaces" },
-  { label: "Fitness influencers", href: "/top-100-fitness-influencers" },
-  { label: "Run clubs", href: "/top-100-run-clubs" },
-  { label: "Fitness retreats", href: "/top-100-fitness-retreats" },
-  { label: "Online coaches", href: "/top-100-online-fitness-coaches" },
-];
+import { SITE, LISTING_TYPES } from "@/lib/config/site";
 
 export default function NotFound() {
   return (
@@ -31,23 +22,23 @@ export default function NotFound() {
           </h1>
           <p className="font-sans text-base text-on-surface-variant leading-relaxed max-w-md">
             The page you&apos;re looking for may have moved or closed its doors.
-            Try one of the lists below.
+            Try one of the hubs below.
           </p>
         </div>
 
         {/* Category grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-10">
-          {LISTS.map((t) => (
+          {LISTING_TYPES.map((t) => (
             <Link
-              key={t.href}
-              href={t.href}
+              key={t.id}
+              href={`/${t.slug}`}
               className="group flex flex-col gap-1 px-5 py-6 bg-surface-low hover:bg-surface-input transition-colors duration-300"
             >
               <span className="font-sans text-sm font-bold uppercase text-on-surface group-hover:text-primary transition-colors">
                 {t.label}
               </span>
               <span className="font-sans text-xs text-on-surface-variant">
-                Top 100
+                Browse {t.label.toLowerCase()}
               </span>
             </Link>
           ))}
@@ -62,11 +53,11 @@ export default function NotFound() {
             Return home
           </Link>
           <Link
-            href="/top-100"
+            href="/search"
             className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 font-sans text-sm font-bold tracking-wide uppercase text-on-surface hover:bg-surface-low transition-colors duration-300"
             style={{ boxShadow: "inset 0 0 0 1px rgba(72,72,71,0.3)" }}
           >
-            See the Top 100
+            Search the directory
           </Link>
         </div>
 
