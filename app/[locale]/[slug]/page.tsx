@@ -2,7 +2,7 @@ import { safeJsonLd } from "@/lib/jsonLd";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPost, latestPosts, allPosts, type BlogPost, type PostCard } from "@/lib/journal";
+import { getPost, latestPosts, type BlogPost, type PostCard } from "@/lib/journal";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import { Clock, Calendar, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { brandedTitle } from "@/lib/seo/title";
@@ -15,10 +15,9 @@ import { brandedTitle } from "@/lib/seo/title";
  * All Journal posts (migrated + future) render here; /community is the index.
  */
 
-// Every post is known at build time; an unknown slug is a 404.
-export function generateStaticParams() {
-  return allPosts().map((p) => ({ slug: p.slug }));
-}
+// Rendered on request, like every other page here: the locale layout reads the
+// request, so a build-time page list (generateStaticParams) makes Vercel answer 500.
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
