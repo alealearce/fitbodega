@@ -1,35 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
-import type { BlogPost } from "@/lib/supabase/types";
+import { searchPosts, JOURNAL_SECTIONS, type PostCard } from "@/lib/journal";
 import { SITE, COPY, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import FMark from "@/components/ui/FMark";
 import JournalSearch from "@/components/journal/JournalSearch";
 
-// for_creators / for_brands are the Tue/Thu editorial tracks (see
-// CONTENT-STRATEGY.md); the rest match /api/admin/daily-blog output.
-const BLOG_CATEGORIES = [
-  { id: "for_creators",     label: "For Creators" },
-  { id: "for_brands",       label: "For Brands" },
-  { id: "member_spotlight", label: "Member Spotlight" },
-  { id: "mission",          label: "The Network" },
-  { id: "finding_training", label: "Finding a Space" },
-  { id: "gym_guides",       label: "Training Guides" },
-  { id: "coach_guides",     label: "Coach Guides" },
-  { id: "recovery_science", label: "Recovery Science" },
-  { id: "nutrition",        label: "Nutrition" },
-];
-
-export const revalidate = 3600;
+const BLOG_CATEGORIES = JOURNAL_SECTIONS;
 
 export const metadata: Metadata = {
   title: "The Journal",
-  description: "Training, recovery, and nutrition intel — researched, tested, written straight. Guides for finding the right recovery studio, gym, or coach.",
+  description: "Training, recovery, and the business of both. Guides, reporting and creator profiles from the FitBodega magazine.",
   alternates: { canonical: `${SITE.url}/community` },
   openGraph: {
     title: "The Journal",
-    description: "Training, recovery, and nutrition intel — researched, tested, written straight.",
+    description: "Training, recovery, and the business of both. Guides, reporting and creator profiles.",
     url: `${SITE.url}/community`,
     images: [DEFAULT_OG_IMAGE],
     siteName: SITE.name,
@@ -44,31 +29,14 @@ export default async function CommunityPage(
   }
 ) {
   const searchParams = await props.searchParams;
-  const supabase = await createClient();
   const q = (searchParams.q ?? "").trim().slice(0, 100);
+  const category = JOURNAL_SECTIONS.some((c) => c.id === searchParams.category)
+    ? searchParams.category
+    : undefined;
 
-  let query = supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("is_published", true)
-    .order("published_at", { ascending: false })
-    .limit(25);
-
-  if (searchParams.category) {
-    query = query.eq("category", searchParams.category);
-  }
-  if (q) {
-    // Escape the PostgREST or() reserved characters, then match title,
-    // excerpt, or body.
-    const safe = q.replace(/[%_,()]/g, " ").trim();
-    query = query.or(
-      `title.ilike.%${safe}%,excerpt.ilike.%${safe}%,content.ilike.%${safe}%`
-    );
-  }
-
-  const { data } = await query;
-
-  const posts: BlogPost[] = data ?? [];
+  // Browsing a section or searching shows every match; the front shows the newest 25.
+  const matches = searchPosts(q, category);
+  const posts: PostCard[] = q || category ? matches : matches.slice(0, 25);
   // Search results read as a flat list; the featured treatment is for browsing.
   const featured = q ? null : posts[0] ?? null;
   const rest     = q ? posts : posts.slice(1);
@@ -218,7 +186,7 @@ export default async function CommunityPage(
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {rest.map(post => (
-                <BlogPostCard key={post.id} post={post} />
+                <PostCardCard key={post.id} post={post} />
               ))}
             </div>
           </div>
@@ -228,7 +196,7 @@ export default async function CommunityPage(
   );
 }
 
-function BlogPostCard({ post }: { post: BlogPost }) {
+function PostCardCard({ post }: { post: PostCard }) {
   const date = post.published_at
     ? new Date(post.published_at).toLocaleDateString("en-US", {
         month: "long", day: "numeric", year: "numeric",

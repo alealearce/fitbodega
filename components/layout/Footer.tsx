@@ -2,8 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Instagram, Mail } from "lucide-react";
 import { SITE, COPY } from "@/lib/config/site";
-import { isNetworkOpen } from "@/lib/creators/network";
-import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 
 const FOOTER_LINKS = {
   lists: [
@@ -15,16 +13,12 @@ const FOOTER_LINKS = {
     { label: "Nutritionists",       href: "/top-100-nutritionists" },
     { label: "Health Food Stores",  href: "/top-100-health-food-stores" },
   ],
-  network: [
-    { label: "Deal Radar",          href: "/deals" },
-    { label: "Join the Radar",      href: "/creators#join" },
-    { label: "Post a Deal",         href: "/for-brands" },
-    { label: "For Creators",        href: "/creators" },
-    { label: "The FitBodega 100",   href: "/top-100" },
-    { label: "The Journal",         href: "/community" },
-    { label: "About",               href: "/about" },
-    { label: "Managed Campaigns",   href: "/about#managed-campaigns" },
-    { label: "Sign In",             href: "/login" },
+  magazine: [
+    { label: "The Journal",              href: "/community" },
+    { label: "The FitBodega 100",        href: "/top-100" },
+    { label: "What Brands Pay Creators", href: "/brands-that-pay-fitness-creators" },
+    { label: "Vancouver 50",             href: "/top-50-fitness-influencers-vancouver" },
+    { label: "About",                    href: "/about" },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
@@ -36,16 +30,7 @@ const FOOTER_LINKS = {
  * Footer — Level 1 tonal shift from the page void. No divider lines;
  * whitespace and surface contrast do the sectioning.
  */
-export default async function Footer() {
-  // The creator browse is only linked once it holds real profiles.
-  const networkOpen = await isNetworkOpen();
-  const networkLinks = networkOpen
-    ? [
-        ...FOOTER_LINKS.network.slice(0, 4),
-        { label: "The Creator Network", href: "/creators/network" },
-        ...FOOTER_LINKS.network.slice(4),
-      ]
-    : FOOTER_LINKS.network;
+export default function Footer() {
   return (
     <footer className="bg-surface-low">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
@@ -65,11 +50,9 @@ export default async function Footer() {
             <p className="font-sans text-label-sm uppercase text-on-surface-variant mb-8">
               {COPY.footer.tagline}
             </p>
-            {/* Newsletter */}
-            <NewsletterSignup variant="compact" />
             <a
               href={`mailto:${SITE.email}`}
-              className="mt-5 inline-flex items-center gap-2 font-sans text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300"
+              className="inline-flex items-center gap-2 font-sans text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300"
             >
               <Mail size={12} />
               {SITE.email}
@@ -101,10 +84,10 @@ export default async function Footer() {
           <div className="flex gap-20">
             <div>
               <h4 className="font-sans text-label-sm uppercase text-on-surface-variant mb-6">
-                The Network
+                The Magazine
               </h4>
               <ul className="space-y-3.5">
-                {networkLinks.map(link => (
+                {FOOTER_LINKS.magazine.map(link => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -114,6 +97,14 @@ export default async function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="/feed.xml"
+                    className="font-sans text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-300"
+                  >
+                    RSS feed
+                  </a>
+                </li>
               </ul>
             </div>
 

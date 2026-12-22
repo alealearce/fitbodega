@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE.url}/privacy` },
 };
 
-const LAST_UPDATED = "November 3, 2026";
+const LAST_UPDATED = "December 21, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -35,10 +35,10 @@ export default function PrivacyPage() {
 
             <LegalSection title="1. Introduction">
               <p>
-                {SITE.name} is operated by 1428093 B.C. LTD., a British Columbia company (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). We operate {SITE.url}. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
+                {SITE.name} is operated by 1428093 B.C. LTD., a British Columbia company (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). We operate {SITE.url}. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
               </p>
               <p>
-                By using our services, you agree to the collection and use of information in accordance with this policy. If you have questions, contact us at{" "}
+                By using the site, you agree to the collection and use of information in accordance with this policy. If you have questions, contact us at{" "}
                 <a href={`mailto:${SITE.email}`} className="text-primary hover:underline">
                   {SITE.email}
                 </a>.
@@ -46,61 +46,51 @@ export default function PrivacyPage() {
             </LegalSection>
 
             <LegalSection title="2. Information We Collect">
-              <p>We collect information you provide directly to us, including:</p>
-              <ul className="list-disc list-inside space-y-2 mt-2 pl-2">
-                <li>Name, email address, and password when you create an account</li>
-                <li>Business information when you submit a listing (name, location, website, description)</li>
-                <li>Email address when you subscribe to our newsletter</li>
-                <li>Messages you send through our contact forms</li>
-                <li>Payment information processed securely by Stripe (we do not store card details)</li>
-              </ul>
-              <p className="mt-4">We also collect information automatically, including:</p>
+              <p>
+                {SITE.name} is a magazine. It has no accounts, no forms and no payments, so we do not ask you for personal information to read it.
+              </p>
+              <p>We collect information automatically, including:</p>
               <ul className="list-disc list-inside space-y-2 mt-2 pl-2">
                 <li>Log data (IP address, browser type, pages visited, time spent)</li>
-                <li>Cookies and similar tracking technologies</li>
+                <li>Cookies and similar tracking technologies used for analytics</li>
                 <li>Device information</li>
               </ul>
+              <p className="mt-4">
+                If you write to us by email, we receive your email address and whatever you put in the message.
+              </p>
             </LegalSection>
 
             <LegalSection title="3. How We Use Your Information">
               <p>We use the information we collect to:</p>
               <ul className="list-disc list-inside space-y-2 mt-2 pl-2">
-                <li>Provide, maintain, and improve our services</li>
-                <li>Process listing submissions and manage your account</li>
-                <li>Send transactional emails (submission confirmations, account notifications)</li>
-                <li>Send our newsletter, if you have subscribed (you can unsubscribe at any time)</li>
-                <li>Respond to your comments, questions, and customer service requests</li>
-                <li>Monitor and analyze usage patterns to improve the directory</li>
+                <li>Run, maintain, and improve the site</li>
+                <li>Understand which pages are read and how visitors find them</li>
+                <li>Answer the emails you send us, including correction requests</li>
                 <li>Comply with legal obligations</li>
               </ul>
             </LegalSection>
 
             <LegalSection title="4. Sharing of Information">
-              <p>
-                We do not sell your personal information. We may share your information with:
-              </p>
+              <p>We do not sell your personal information. We may share information with:</p>
               <ul className="list-disc list-inside space-y-2 mt-2 pl-2">
-                <li>Service providers who assist in operating our website (Supabase, Vercel, Stripe, Resend)</li>
-                <li>Analytics providers to help us understand how our services are used</li>
+                <li>Vercel, which hosts the site</li>
+                <li>Google Analytics, which helps us understand how the site is used</li>
                 <li>Law enforcement or legal processes when required by law</li>
               </ul>
               <p className="mt-4">
-                <strong className="text-on-surface">Listings are public by design.</strong> All listing information you submit — business name, address, phone number, email, website, social media links, images, descriptions, and specialties — is published openly on our directory. It can be viewed by anyone, indexed by search engines and AI systems, and may appear in our social media posts, share images, and marketing materials.
-              </p>
-              <p>
-                You choose what goes into your listing, and you are responsible for that choice. Do not include information you are not comfortable making public — for example, a personal cell number or home address. If you include personal information about other people (such as staff names or photos), you are responsible for having their consent.
-              </p>
-              <p>
-                You can request corrections to your listing, or its removal from the directory, at any time by contacting{" "}
+                <strong className="text-on-surface">People and businesses named in our rankings and articles.</strong> The FitBodega 100 lists and the Journal name people and businesses using information they have made public. If you are named and something is wrong, or you want an entry changed or removed, write to{" "}
                 <a href={`mailto:${SITE.email}`} className="text-primary hover:underline">
                   {SITE.email}
-                </a>. Note that removed listings may persist for a time in search engine caches and other third-party copies we do not control.
+                </a>.
               </p>
             </LegalSection>
 
-            <LegalSection title="5. Data Retention">
+            <LegalSection title="5. Records From Before December 2026">
               <p>
-                We retain your personal information for as long as necessary to provide our services and comply with legal obligations. You may request deletion of your account and associated data by contacting us at{" "}
+                Until December 2026 this site offered accounts, business listings, a newsletter, and a weekly deals email. Those services are closed, and the site no longer collects that information.
+              </p>
+              <p>
+                We keep a backup of the records from that time. You can ask what we hold about you, or ask us to delete it, by contacting us at{" "}
                 <a href={`mailto:${SITE.email}`} className="text-primary hover:underline">
                   {SITE.email}
                 </a>.
@@ -109,10 +99,7 @@ export default function PrivacyPage() {
 
             <LegalSection title="6. Cookies">
               <p>
-                We use cookies and similar tracking technologies to track activity on our website and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
-              </p>
-              <p>
-                We use essential cookies (required for the site to function), preference cookies (to remember your settings), and analytics cookies (to understand how visitors use the site).
+                We use analytics cookies to understand how visitors use the site, and the site may store a cookie that remembers your language. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. The site works without them.
               </p>
             </LegalSection>
 
@@ -141,13 +128,13 @@ export default function PrivacyPage() {
 
             <LegalSection title="9. Children's Privacy">
               <p>
-                Our services are not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us immediately.
+                The site is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us immediately.
               </p>
             </LegalSection>
 
             <LegalSection title="10. Changes to This Policy">
               <p>
-                We may update this Privacy Policy from time to time. We will notify you of significant changes by posting the new policy on this page and updating the &ldquo;Last Updated&rdquo; date. Your continued use of our services after any changes constitutes your acceptance of the new policy.
+                We may update this Privacy Policy from time to time. We will notify you of significant changes by posting the new policy on this page and updating the &ldquo;Last Updated&rdquo; date. Your continued use of the site after any changes constitutes your acceptance of the new policy.
               </p>
             </LegalSection>
 
