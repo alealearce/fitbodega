@@ -165,10 +165,10 @@ export default function AuditForm() {
             </>
           ) : (
             <Link
-              href="/submit"
+              href="/top-100"
               className="inline-flex items-center gap-2 mt-6 px-8 py-4 bg-bg text-on-surface font-sans text-sm font-bold tracking-wide uppercase hover:opacity-90 transition-opacity"
             >
-              List your space
+              See the FitBodega 100
               <ArrowUpRight size={16} />
             </Link>
           )}

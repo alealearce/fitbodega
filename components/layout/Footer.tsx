@@ -6,14 +6,14 @@ import { isNetworkOpen } from "@/lib/creators/network";
 import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 
 const FOOTER_LINKS = {
-  directory: [
-    { label: "Recovery",           href: "/recovery" },
-    { label: "Gyms & Studios",     href: "/gyms" },
-    { label: "Coaches & Trainers", href: "/trainers" },
-    { label: "Clubs",              href: "/clubs" },
-    { label: "Nutritionists",      href: "/nutritionists" },
-    { label: "Health Food Stores", href: "/health-food-stores" },
-    { label: "Youth Sports",       href: "/youth-sports" },
+  lists: [
+    { label: "Gyms",                href: "/top-100-gyms" },
+    { label: "Recovery Spaces",     href: "/top-100-recovery-spaces" },
+    { label: "Fitness Influencers", href: "/top-100-fitness-influencers" },
+    { label: "Online Coaches",      href: "/top-100-online-fitness-coaches" },
+    { label: "Run Clubs",           href: "/top-100-run-clubs" },
+    { label: "Nutritionists",       href: "/top-100-nutritionists" },
+    { label: "Health Food Stores",  href: "/top-100-health-food-stores" },
   ],
   network: [
     { label: "Deal Radar",          href: "/deals" },
@@ -24,7 +24,6 @@ const FOOTER_LINKS = {
     { label: "The Journal",         href: "/community" },
     { label: "About",               href: "/about" },
     { label: "Managed Campaigns",   href: "/about#managed-campaigns" },
-    { label: "List Your Space",     href: "/submit" },
     { label: "Sign In",             href: "/login" },
   ],
   legal: [
@@ -121,14 +120,14 @@ export default async function Footer() {
             <div>
               <h4 className="font-sans text-label-sm uppercase text-on-surface-variant mb-6">
                 <Link
-                  href="/directory"
+                  href="/top-100"
                   className="hover:text-on-surface transition-colors duration-300"
                 >
-                  Directory
+                  Top 100
                 </Link>
               </h4>
               <ul className="space-y-3.5">
-                {FOOTER_LINKS.directory.map(link => (
+                {FOOTER_LINKS.lists.map(link => (
                   <li key={link.href}>
                     <Link
                       href={link.href}

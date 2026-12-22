@@ -18,7 +18,6 @@ const NAV_ITEMS = [
   { label: "For Creators", href: "/creators" },
   { label: "Journal",      href: "/community" },
   { label: "About",        href: "/about" },
-  { label: "Directory",    href: "/directory" },
 ];
 
 export default function Navbar() {
