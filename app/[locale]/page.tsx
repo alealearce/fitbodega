@@ -55,7 +55,8 @@ const sectionLabel = (p: PostCard) =>
   JOURNAL_SECTIONS.find((s) => s.id === p.category)?.label ?? "Journal";
 
 export default function HomePage() {
-  const posts = latestPosts(11);
+  // Our own articles only: creator spotlights live in their section, not on the front.
+  const posts = latestPosts(11, { editorialOnly: true });
   const lead = posts[0];
   const next = posts.slice(1, 5);
   const more = posts.slice(5, 11);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { searchPosts, JOURNAL_SECTIONS, type PostCard } from "@/lib/journal";
+import { searchPosts, JOURNAL_SECTIONS, SPOTLIGHT, type PostCard } from "@/lib/journal";
 import { SITE, COPY, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import FMark from "@/components/ui/FMark";
 import JournalSearch from "@/components/journal/JournalSearch";
@@ -36,7 +36,9 @@ export default async function CommunityPage(
 
   // Browsing a section or searching shows every match; the front shows the newest 25.
   const matches = searchPosts(q, category);
-  const posts: PostCard[] = q || category ? matches : matches.slice(0, 25);
+  // The Journal front leads with our own articles; spotlights are one click away in their section.
+  const posts: PostCard[] =
+    q || category ? matches : matches.filter((p) => p.category !== SPOTLIGHT).slice(0, 25);
   // Search results read as a flat list; the featured treatment is for browsing.
   const featured = q ? null : posts[0] ?? null;
   const rest     = q ? posts : posts.slice(1);
