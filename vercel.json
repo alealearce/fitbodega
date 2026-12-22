@@ -11,10 +11,6 @@
     {
       "path": "/api/admin/expiry-check",
       "schedule": "0 14 * * *"
-    },
-    {
-      "path": "/api/deal-radar/collect",
-      "schedule": "0 13 * * 1"
     }
   ]
 }
