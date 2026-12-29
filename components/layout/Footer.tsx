@@ -18,6 +18,7 @@ const FOOTER_LINKS = {
     { label: "The FitBodega 100",        href: "/top-100" },
     { label: "What Brands Pay Creators", href: "/brands-that-pay-fitness-creators" },
     { label: "Vancouver 50",             href: "/top-50-fitness-influencers-vancouver" },
+    { label: "The Directory",            href: "/directory" },
     { label: "About",                    href: "/about" },
   ],
   legal: [
@@ -57,6 +58,13 @@ export default function Footer() {
               <Mail size={12} />
               {SITE.email}
             </a>
+            {/* The one way to ask for a listing since the directory closed (2026-12-28): an email, added by hand. */}
+            <p className="font-sans text-xs text-on-surface-variant/70 leading-relaxed mt-4 max-w-xs">
+              Run a gym, studio or recovery space?{" "}
+              <Link href="/directory#add" className="underline underline-offset-2 hover:text-on-surface transition-colors duration-300">
+                Email us for a free listing.
+              </Link>
+            </p>
             {/* Social Links */}
             <div className="flex items-center gap-2 mt-7">
               <SocialLink href={SITE.social.instagram} aria="Instagram — FitBodega Shop">

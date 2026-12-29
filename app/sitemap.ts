@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/config/site";
 import { allPosts } from "@/lib/journal";
 import { TOP100_LISTS } from "@/components/top100/lists";
+import { allListings, listingPath } from "@/lib/listings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { url: `${base}/top-50-fitness-influencers-vancouver`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/directory`,                         changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/about`,                             changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/privacy`,                           changeFrequency: "yearly",  priority: 0.3 },
     { url: `${base}/terms`,                             changeFrequency: "yearly",  priority: 0.3 },
@@ -29,5 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  const listingRoutes: MetadataRoute.Sitemap = allListings().map((l) => ({
+    url: `${base}${listingPath(l)}`,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...blogRoutes, ...listingRoutes];
 }

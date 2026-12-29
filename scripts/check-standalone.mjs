@@ -73,6 +73,31 @@ for (const p of posts) {
   }
 }
 
+// Business listings: owners were told these addresses are live (the directory
+// delete of 2026-12-21 broke that once). Each needs the fields the page reads,
+// a known type, its photos on disk, and no owner email in a public repo.
+{
+  const listings = JSON.parse(readFileSync("data/listings.json", "utf8"));
+  const seen = new Set();
+  for (const l of listings) {
+    const at = `listing ${l.slug ?? "(no slug)"}`;
+    for (const f of ["slug", "type", "name", "description", "listed"]) if (!l[f]) problems.push(`${at}: no ${f}`);
+    if (!["gym", "recovery", "trainer"].includes(l.type)) problems.push(`${at}: type "${l.type}" has no route`);
+    if (!/^[a-z0-9-]+$/.test(l.slug ?? "")) problems.push(`${at}: slug must be lower-case letters, digits and hyphens`);
+    if (seen.has(l.slug)) problems.push(`${at}: listed twice`);
+    seen.add(l.slug);
+    if ("email" in l || /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(JSON.stringify(l))) problems.push(`${at}: holds an email address; the repo is public`);
+    for (const u of [...(l.images ?? []), ...(l.logo ? [l.logo] : [])]) {
+      if (!u.startsWith("/listings/") || !existsSync(join("public", u))) problems.push(`${at}: photo ${u} is not in public/listings`);
+    }
+  }
+}
+
+// Listing pages link to the business with followed links.
+if (/rel=["'][^"']*nofollow/.test(readFileSync("components/listings/ListingPage.tsx", "utf8"))) {
+  problems.push("components/listings/ListingPage.tsx: a link to a listed business is nofollow; owners were promised a followed link");
+}
+
 // Every photo named in lib/photos.ts must be in public/photos in both sizes,
 // so a page can never ship with an empty frame.
 {

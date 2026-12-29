@@ -1,6 +1,7 @@
 import { SITE } from '@/lib/config/site';
 import { allPosts, JOURNAL_SECTIONS } from '@/lib/journal';
 import { TOP100_LISTS } from '@/components/top100/lists';
+import { allListings, listingPath, LISTING_KINDS } from '@/lib/listings';
 import payData from '@/data/deal-radar/brands-that-pay.json';
 
 const BASE = SITE.url;
@@ -13,11 +14,14 @@ export function GET() {
   const sections = JOURNAL_SECTIONS.map(
     (s) => `- [${s.label}](${BASE}/community?category=${s.id}): ${s.count} ${s.count === 1 ? 'article' : 'articles'}.`,
   ).join('\n');
+  const listed = allListings()
+    .map((l) => `- [${l.name}](${BASE}${listingPath(l)}): ${LISTING_KINDS[l.type].label}${l.city ? ` in ${l.city}` : ''}.`)
+    .join('\n');
   const body = `# ${SITE.name}
 
 > ${SITE.description}
 
-${SITE.name} is a fitness and recovery magazine. It publishes three things: the FitBodega 100 (ranked lists of creators, gyms, coaches, retreats and recovery spaces, each with its scoring method), the Journal (${posts} articles on training, recovery and the creator business), and a report on what brands pay fitness creators. The site has no accounts, no forms and nothing for sale.
+${SITE.name} is a fitness and recovery magazine. It publishes three things: the FitBodega 100 (ranked lists of creators, gyms, coaches, retreats and recovery spaces, each with its scoring method), the Journal (${posts} articles on training, recovery and the creator business), and a report on what brands pay fitness creators. The site has no accounts, no forms and nothing for sale. A business can ask for a free listing by email.
 
 ## Rankings
 
@@ -34,6 +38,12 @@ ${lists}
 - [The Journal](${BASE}/community): Every article, newest first.
 ${sections}
 - [RSS feed](${BASE}/feed.xml)
+
+## Listed businesses
+
+- [The Directory](${BASE}/directory): Businesses that asked for a free listing, and how to ask for one. A listing is not a ranking; the details come from the business.
+
+${listed}
 
 ## About
 

@@ -1,3 +1,15 @@
+import { readFileSync } from 'node:fs';
+
+// Business listings that have their own page (data/listings.json). Their
+// addresses are kept out of the directory redirects below, so /gyms/<slug>
+// reaches the page while every other old directory address still redirects.
+const LISTINGS = JSON.parse(readFileSync(new URL('./data/listings.json', import.meta.url), 'utf8'));
+const LISTING_ROUTE = { gym: 'gyms', recovery: 'recovery', trainer: 'trainers' };
+const restExcept = (route) => {
+  const slugs = LISTINGS.filter((l) => LISTING_ROUTE[l.type] === route).map((l) => l.slug);
+  return slugs.length ? `/${route}/:path((?!(?:${slugs.join('|')})$).+)` : `/${route}/:path*`;
+};
+
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n.ts');
@@ -34,26 +46,30 @@ const nextConfig = {
       { source: '/blog',              destination: '/community', permanent: true },
       { source: '/blogs/:path*',      destination: '/community', permanent: true },
 
-      // ── The directory was removed 2026-12-21 (24 listings, none claimed, no
-      // search visits). Every old address lands on the closest Top 100 list.
-      { source: '/directory', destination: '/top-100', permanent: true },
-      { source: '/directory/:path*', destination: '/top-100', permanent: true },
+      // ── The directory was removed 2026-12-21. Every old address lands on the
+      // closest Top 100 list, except the listings owners asked for, which got
+      // their pages back 2026-12-28 (data/listings.json; see restExcept above).
+      // RÖK Spas had two rows; the one we wrote points at the one they wrote.
+      { source: '/recovery/rok-spas-denver-6j1t9', destination: '/recovery/r-k-spas-denver-46ope', permanent: true },
+      // /directory itself is a page again (2026-12-28); its old sub-pages still redirect.
+      { source: '/directory/:path+', destination: '/directory', permanent: true },
       { source: '/listing', destination: '/top-100', permanent: true },
       { source: '/listing/:path*', destination: '/top-100', permanent: true },
-      { source: '/claim', destination: '/top-100', permanent: true },
-      { source: '/claim/:path*', destination: '/top-100', permanent: true },
-      { source: '/submit', destination: '/top-100', permanent: true },
-      { source: '/submit/:path*', destination: '/top-100', permanent: true },
+      ...LISTINGS.map((l) => ({ source: `/claim/${l.slug}`, destination: `/${LISTING_ROUTE[l.type]}/${l.slug}`, permanent: true })),
+      { source: '/claim', destination: '/directory', permanent: true },
+      { source: '/claim/:path*', destination: '/directory', permanent: true },
+      { source: '/submit', destination: '/directory', permanent: true },
+      { source: '/submit/:path*', destination: '/directory', permanent: true },
       { source: '/search', destination: '/top-100', permanent: true },
       { source: '/search/:path*', destination: '/top-100', permanent: true },
       { source: '/youth-sports', destination: '/top-100', permanent: true },
       { source: '/youth-sports/:path*', destination: '/top-100', permanent: true },
       { source: '/gyms', destination: '/top-100-gyms', permanent: true },
-      { source: '/gyms/:path*', destination: '/top-100-gyms', permanent: true },
+      { source: restExcept('gyms'), destination: '/top-100-gyms', permanent: true },
       { source: '/recovery', destination: '/top-100-recovery-spaces', permanent: true },
-      { source: '/recovery/:path*', destination: '/top-100-recovery-spaces', permanent: true },
+      { source: restExcept('recovery'), destination: '/top-100-recovery-spaces', permanent: true },
       { source: '/trainers', destination: '/top-100-online-fitness-coaches', permanent: true },
-      { source: '/trainers/:path*', destination: '/top-100-online-fitness-coaches', permanent: true },
+      { source: restExcept('trainers'), destination: '/top-100-online-fitness-coaches', permanent: true },
       { source: '/clubs', destination: '/top-100-run-clubs', permanent: true },
       { source: '/clubs/:path*', destination: '/top-100-run-clubs', permanent: true },
       { source: '/nutritionists', destination: '/top-100-nutritionists', permanent: true },
