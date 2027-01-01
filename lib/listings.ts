@@ -42,6 +42,19 @@ export const LISTING_KINDS: Record<ListingType, { route: string; label: string; 
   trainer:  { route: "trainers", label: "Trainer",        top100: "/top-100-online-fitness-coaches", top100Label: "The Top 100 Online Fitness Coaches" },
 };
 
+// How an owner asks for a listing: shown on /directory and given to agents.
+export const LISTING_REQUEST = {
+  subject: "List my business on FitBodega",
+  // What an owner should send, so one email is enough to build the page.
+  send: [
+    "The name of the business, and its city and country",
+    "Your website and social links",
+    "A few lines on what you do and who you train",
+    "Address and phone, if people visit you",
+    "Up to three photos of the place",
+  ],
+};
+
 const LISTINGS = raw as Listing[];
 
 export const allListings = (): Listing[] => LISTINGS;

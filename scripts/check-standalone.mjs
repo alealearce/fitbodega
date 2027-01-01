@@ -14,8 +14,9 @@ const BANNED_IN_CODE = [
   [/process\.env\.[A-Z_]*(SUPABASE|ANTHROPIC|RESEND|STRIPE|OPENAI|BLOTATO)/, "reads a service key"],
   [/supabase\.co|api\.anthropic\.com|api\.resend\.com|api\.stripe\.com/, "calls a service by address"],
 ];
-// The only API routes: both are static and read files in this repo.
-const ALLOWED_API = new Set(["health", "stats"]);
+// The only API routes: all read files in this repo. "agent" is the public
+// read-only search for AI agents (see scripts/check-agent.mjs).
+const ALLOWED_API = new Set(["health", "stats", "agent"]);
 
 const problems = [];
 
@@ -45,7 +46,7 @@ if (existsSync("middleware.ts")) {
 
 if (existsSync("app/api")) {
   for (const name of readdirSync("app/api")) {
-    if (!ALLOWED_API.has(name)) problems.push(`app/api/${name} is a new API route; the site has only health and stats`);
+    if (!ALLOWED_API.has(name)) problems.push(`app/api/${name} is a new API route; the site has only health, stats and agent`);
   }
 }
 

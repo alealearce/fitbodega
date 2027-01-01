@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import CinePhoto from "@/components/ui/CinePhoto";
 import { SITE, DEFAULT_OG_IMAGE } from "@/lib/config/site";
 import { safeJsonLd } from "@/lib/jsonLd";
-import { allListings, listingPath, LISTING_KINDS } from "@/lib/listings";
+import { allListings, listingPath, LISTING_KINDS, LISTING_REQUEST } from "@/lib/listings";
 
 // The directory: every business in data/listings.json, and the one way to ask
 // for a listing (an email; there is no form and no account). Added 2026-12-28.
@@ -36,21 +36,10 @@ export const metadata: Metadata = {
   },
 };
 
-// What an owner should send, so one email is enough to build the page.
-const SEND_US = [
-  "The name of the business, and its city and country",
-  "Your website and social links",
-  "A few lines on what you do and who you train",
-  "Address and phone, if people visit you",
-  "Up to three photos of the place",
-];
-
-const MAIL_SUBJECT = "List my business on FitBodega";
-
 export default function DirectoryPage() {
   // Newest first: the page shows who joined last.
   const listings = [...allListings()].sort((a, b) => b.listed.localeCompare(a.listed));
-  const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(MAIL_SUBJECT)}`;
+  const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(LISTING_REQUEST.subject)}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -173,7 +162,7 @@ export default function DirectoryPage() {
           <div className="bg-surface-card p-8 lg:p-10 self-start">
             <p className="font-sans text-label-sm uppercase text-on-surface-variant mb-6">What to send</p>
             <ol className="space-y-5">
-              {SEND_US.map((line, i) => (
+              {LISTING_REQUEST.send.map((line, i) => (
                 <li key={line} className="flex items-baseline gap-4">
                   <span className="font-sans text-label-sm text-primary tabular-nums flex-shrink-0">
                     {String(i + 1).padStart(2, "0")}

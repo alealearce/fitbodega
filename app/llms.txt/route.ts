@@ -3,6 +3,7 @@ import { allPosts, JOURNAL_SECTIONS } from '@/lib/journal';
 import { TOP100_LISTS } from '@/components/top100/lists';
 import { allListings, listingPath, LISTING_KINDS } from '@/lib/listings';
 import payData from '@/data/deal-radar/brands-that-pay.json';
+import { ENDPOINTS, REST_ROUTES, TOOL_NAMES } from '@/lib/agent/meta';
 
 const BASE = SITE.url;
 
@@ -44,6 +45,15 @@ ${sections}
 - [The Directory](${BASE}/directory): Businesses that asked for a free listing, and how to ask for one. A listing is not a ranking; the details come from the business.
 
 ${listed}
+
+## For agents
+
+Read-only and public, no key. The ranked lists and the listed businesses can be searched without reading pages.
+
+- MCP server (Streamable HTTP): ${ENDPOINTS.mcp}
+- Tools: ${TOOL_NAMES.join(', ')}
+- OpenAPI: ${ENDPOINTS.openapi}
+${REST_ROUTES.map((r) => `- GET ${BASE}${r}`).join('\n')}
 
 ## About
 

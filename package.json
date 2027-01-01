@@ -6,7 +6,7 @@
     "dev": "next dev",
     "start": "next start",
     "lint": "next lint",
-    "prebuild": "node scripts/check-standalone.mjs && node scripts/check-safe-html.mjs && node scripts/check-titles.mjs",
+    "prebuild": "node scripts/check-standalone.mjs && node scripts/check-safe-html.mjs && node scripts/check-titles.mjs && node scripts/check-agent.mjs",
     "build": "next build"
   },
   "dependencies": {

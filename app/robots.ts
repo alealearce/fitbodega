@@ -15,17 +15,19 @@ export default function robots(): MetadataRoute.Robots {
     'Applebot-Extended',
     'CCBot',
   ];
+  // The public, read-only agent routes; everything else under /api/ stays closed.
+  const agentRoutes = ['/api/agent/', '/mcp', '/openapi.json'];
 
   return {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', ...agentRoutes],
         disallow: ['/api/'],
       },
       ...aiAgents.map((userAgent) => ({
         userAgent,
-        allow: ['/', '/llms.txt'],
+        allow: ['/', '/llms.txt', ...agentRoutes],
         disallow: ['/api/'],
       })),
     ],
